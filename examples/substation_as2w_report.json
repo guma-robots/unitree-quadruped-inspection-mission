@@ -1,0 +1,55 @@
+{
+  "report_id": "substation-220kv-rpt-20261207",
+  "mission_id": "substation-220kv-as2w-patrol",
+  "robot_model": "As2-W",
+  "generated_at_ms": 1770000120000,
+  "thermal_captures": [
+    {
+      "capture_id": "th-bushing-a1",
+      "waypoint_id": "bay01_transformer",
+      "timestamp_ms": 1770000045000,
+      "ambient_c": 24.0,
+      "min_temp_c": 26.2,
+      "max_temp_c": 48.5,
+      "emissivity": 0.92,
+      "advisory_delta_c": 20.0,
+      "critical_temp_c": 85.0
+    },
+    {
+      "capture_id": "th-breaker-b2",
+      "waypoint_id": "bay02_breaker",
+      "timestamp_ms": 1770000080000,
+      "ambient_c": 24.0,
+      "min_temp_c": 25.1,
+      "max_temp_c": 38.4,
+      "emissivity": 0.95,
+      "advisory_delta_c": 20.0,
+      "critical_temp_c": 85.0
+    }
+  ],
+  "gauge_readings": [
+    {
+      "capture_id": "gg-sf6-bay01",
+      "waypoint_id": "bay01_transformer",
+      "timestamp_ms": 1770000050000,
+      "gauge_type": "sf6_mpa",
+      "unit": "MPa",
+      "value": 0.56,
+      "min_limit": 0.50,
+      "max_limit": 0.65,
+      "confidence": 0.96,
+      "calibration_valid_until_ms": 1790000000000
+    }
+  ],
+  "gas_readings": [
+    {
+      "capture_id": "gas-bay01",
+      "waypoint_id": "bay01_transformer",
+      "timestamp_ms": 1770000055000,
+      "ch4_lel_pct": 0.0,
+      "h2s_ppm": 0.0,
+      "co_ppm": 1.2,
+      "o2_pct": 20.9
+    }
+  ]
+}

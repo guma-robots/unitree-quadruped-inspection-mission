@@ -1,0 +1,82 @@
+{
+  "mission_id": "oilfield-pad04-b2ex-loop-01",
+  "robot_model": "B2-Ex",
+  "site_hazard_class": "oilfield_zone1_explosive",
+  "payload_mass_kg": 12.5,
+  "start_battery_pct": 94.0,
+  "geofences": [
+    {
+      "zone_id": "flare-pit-exclusion",
+      "kind": "exclusion",
+      "shape": "polygon",
+      "hazard": "open_flare_radiation",
+      "vertices": [[10.0, 10.0], [20.0, 10.0], [20.0, 20.0], [10.0, 20.0]]
+    },
+    {
+      "zone_id": "separator-valve-caution",
+      "kind": "caution",
+      "shape": "circle",
+      "hazard": "pressurized_manifold",
+      "center_x_m": 25.0,
+      "center_y_m": 5.0,
+      "radius_m": 4.0,
+      "max_speed_mps": 0.8
+    }
+  ],
+  "waypoints": [
+    {
+      "waypoint_id": "dock_0",
+      "x_m": 0.0,
+      "y_m": 0.0,
+      "z_m": 0.0,
+      "task_type": "dock",
+      "dwell_s": 5.0
+    },
+    {
+      "waypoint_id": "manifold_north_bypass",
+      "x_m": 5.0,
+      "y_m": 5.0,
+      "z_m": 0.2,
+      "task_type": "gas_sniff",
+      "dwell_s": 15.0,
+      "max_speed_mps": 1.0,
+      "step_height_m": 0.12
+    },
+    {
+      "waypoint_id": "separator_gauge_01",
+      "x_m": 25.0,
+      "y_m": 5.0,
+      "z_m": 0.4,
+      "task_type": "analog_gauge",
+      "dwell_s": 20.0,
+      "max_speed_mps": 0.75
+    },
+    {
+      "waypoint_id": "compressor_thermal_02",
+      "x_m": 26.0,
+      "y_m": 24.0,
+      "z_m": 0.5,
+      "task_type": "thermal_hotspot",
+      "dwell_s": 20.0,
+      "max_speed_mps": 0.8
+    },
+    {
+      "waypoint_id": "west_corridor_return",
+      "x_m": 4.0,
+      "y_m": 24.0,
+      "z_m": 0.2,
+      "task_type": "transit",
+      "dwell_s": 0.0,
+      "max_speed_mps": 1.0
+    },
+    {
+      "waypoint_id": "dock_return",
+      "x_m": 0.0,
+      "y_m": 0.0,
+      "z_m": 0.0,
+      "task_type": "dock",
+      "dwell_s": 5.0,
+      "max_speed_mps": 1.0
+    }
+  ]
+}
