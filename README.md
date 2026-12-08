@@ -17,7 +17,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-2563EB?style=flat-square" alt="License"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"></a>
   <img src="https://img.shields.io/badge/Unitree-B2--Ex%20%7C%20B2%20%7C%20As2--W%20%7C%20Go2--W-0F172A?style=flat-square" alt="Unitree Quadrupeds">
-  <a href="https://www.lllrobots.com/studio-demo/?lang=en&utm_source=github&utm_medium=readme&utm_campaign=unitree-quadruped-inspection-mission"><img src="https://img.shields.io/badge/3D_Sandbox-Try_Free_Online-16A34A?style=flat-square" alt="3D Sandbox"></a>
+  <img src="https://img.shields.io/badge/Geofence-2D%2F3D_Safety-16A34A?style=flat-square" alt="2D/3D Geofence">
   <a href="https://github.com/guma-robots/guma-unitree-devkit"><img src="https://img.shields.io/badge/Toolkit-All--in--One_CLI-7C3AED?style=flat-square" alt="GUMA Unitree Toolkit"></a>
 </p>
 
@@ -26,7 +26,7 @@
   <a href="#-quickstart-30-seconds"><strong>Quickstart</strong></a> ·
   <a href="#-supported-unitree-quadrupeds"><strong>Supported Robots</strong></a> ·
   <a href="#-whats-included"><strong>What's Included</strong></a> ·
-  <a href="#-guma-robots-studio"><strong>GUMA Robots Studio</strong></a>
+  <a href="#-hardware-safety-note"><strong>Safety</strong></a>
 </p>
 
 </div>
@@ -111,21 +111,6 @@ unitree-inspection-mission replay examples/oilfield_b2_ex_mission.json examples/
 
 ---
 
-## 🚀 GUMA Robots Studio (Turnkey Fleet Deployment)
-
-<p align="center">
-  <img src="https://www.lllrobots.com/assets/github-media/studio_ui_showcase.png" width="100%" alt="GUMA Robots Studio and GUMA Motion Studio Interface">
-</p>
-
-Looking for turnkey multi-robot patrol software or genuine Unitree complete robots (**Unitree B2-Ex, B2, As2-W, Go2-W, G1 EDU, H2-X**)?
-
-- **Try the Zero-Login 3D Sandbox**: [GUMA Robots Studio 3D Demo](https://www.lllrobots.com/studio-demo/?lang=en&utm_source=github&utm_medium=readme&utm_campaign=unitree-quadruped-inspection-mission)
-- **Complete-Robot Quotes (Written Quote Within 1 Business Day, EXW / FOB / DDP)**: [Request a Quote](https://www.lllrobots.com/en/contact.html?source=b2-ex&utm_source=github&utm_medium=readme&utm_campaign=unitree-quadruped-inspection-mission#rfq-form)
-- **Shanghai Experience Center**: [Book a Live Demo](https://www.lllrobots.com/en/shanghai-showroom.html?utm_source=github&utm_medium=readme&utm_campaign=unitree-quadruped-inspection-mission) (1F, Bldg 3, Zone B, Lane 188 Yizhou Rd, Shanghai)
-- **Direct Desk**: WhatsApp [+86 199 0379 9558](https://wa.me/8619903799558?text=Hi%20GUMA%20Robots%2C%20I%20found%20unitree-quadruped-inspection-mission%20on%20GitHub%20and%20would%20like%20a%20Unitree%20B2-Ex%2FAs2-W%20inspection%20quote.) · Hotline `+86 400-160-6010`
-
----
-
 ## ⚠️ Hardware Safety Note
 
 - All CLI tools run locally on mission/report/telemetry files without commanding physical motors.
@@ -145,6 +130,7 @@ PYTHONPATH=src python3 -IB -m unittest discover -s tests -v
 
 </details>
 
-## License
+## License & Maintainers
 
-Licensed under the **Apache License 2.0** ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)). Commercial studio and complete-robot terms are outlined in [`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md).
+Licensed under the **Apache License 2.0** ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)).  
+Maintained by [GUMA Robots](https://www.lllrobots.com/) — commercial fleet & motion tools: GUMA Robots Studio & GUMA Motion Studio (optional commercial terms in [`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md)).

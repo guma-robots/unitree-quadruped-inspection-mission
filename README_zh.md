@@ -17,7 +17,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-2563EB?style=flat-square" alt="License"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"></a>
   <img src="https://img.shields.io/badge/Unitree-B2--Ex%20%7C%20B2%20%7C%20As2--W%20%7C%20Go2--W-0F172A?style=flat-square" alt="宇树工业四足">
-  <a href="https://www.lllrobots.com/studio-demo/?utm_source=github&utm_medium=readme_zh&utm_campaign=unitree-quadruped-inspection-mission"><img src="https://img.shields.io/badge/3D_%E5%9C%A8%E7%BA%BF%E6%B2%99%E7%AE%B1-%E5%85%8D%E7%99%BB%E5%BD%95%E4%BD%93%E9%AA%8C-16A34A?style=flat-square" alt="3D 沙箱"></a>
+  <img src="https://img.shields.io/badge/Geofence-2D%2F3D_Safety-16A34A?style=flat-square" alt="2D/3D 电子围栏">
 </p>
 
 </div>
@@ -81,18 +81,6 @@ unitree-inspection-mission replay examples/oilfield_b2_ex_mission.json examples/
 
 ---
 
-## 🚀 GUMA Robots Studio 商业化交付与整机选型
-
-<p align="center">
-  <img src="https://www.lllrobots.com/assets/github-media/studio_ui_showcase.png" width="100%" alt="GUMA Robots Studio 与 GUMA Motion Studio 界面展示">
-</p>
-
-需要面向真机的多机集群调度软件，或宇树原厂整机交付与行业定制方案？
-
-- **免登录在线体验 3D 沙箱**：[GUMA Robots Studio 3D 演示台](https://www.lllrobots.com/studio-demo/?utm_source=github&utm_medium=readme_zh&utm_campaign=unitree-quadruped-inspection-mission)
-- **整机与方案询价（1 个工作日内出具书面报价）**：[提交需求单](https://www.lllrobots.com/contact.html?utm_source=github&utm_medium=readme_zh&utm_campaign=unitree-quadruped-inspection-mission)
-- **上海机器人体验中心**：上海市宜州路 188 弄 B 区 3 座一楼 · 咨询热线 `400-160-6010` · 海外 WhatsApp [+86 199 0379 9558](https://wa.me/8619903799558)
-
 ## ⚠️ 现场安全说明
 
 - 本仓库全部命令均在本地离线运行，不会下发任何电机控制指令。
@@ -109,6 +97,7 @@ PYTHONPATH=src python3 -IB -m unittest discover -s tests -v
 
 </details>
 
-## 开源协议
+## 开源协议与维护方
 
-基于 **Apache License 2.0** 开源（[`LICENSE`](LICENSE)、[`NOTICE`](NOTICE)）；商业软件与整机交付条款见 [`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md)。
+基于 **Apache License 2.0** 开源（[`LICENSE`](LICENSE)、[`NOTICE`](NOTICE)）。  
+由 [GUMA Robots](https://www.lllrobots.com/) 维护 — 商业控制台与动作工具：GUMA Robots Studio & GUMA Motion Studio（可选商业条款见 [`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md)）。
