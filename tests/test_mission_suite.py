@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import sys
 import unittest
 from contextlib import redirect_stdout
@@ -13,7 +14,7 @@ from unittest import mock
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SRC_DIR = REPO_ROOT / "src"
-if str(SRC_DIR) not in sys.path:
+if os.environ.get("GUMA_TEST_INSTALLED") != "1" and str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 import unitree_quadruped_mission.profiles as profiles_mod

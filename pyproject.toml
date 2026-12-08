@@ -1,17 +1,20 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "unitree-quadruped-inspection-mission"
-version = "1.0.1"
-description = "Autonomous patrol mission planner, 3D hazard geofences, and thermal/gas inspection reporting for Unitree B2, B2-Ex, As2-W, and Go2-W quadrupeds."
+version = "2.0.0"
+description = "Autonomous patrol mission state-machine simulator, browser oilfield/substation digital-twin console, ROS 2 Nav2 FollowWaypoints YAML exporter, 3D geofence guard, and thermal/gas audit reporter for Unitree B2, B2-Ex, As2-W, and Go2-W quadrupeds."
 readme = "README.md"
-license = {text = "Apache-2.0"}
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.10"
+dependencies = []
 authors = [{name = "GUMA Robots Engineering", email = "opensource@lllrobots.com"}]
 
 [project.scripts]
+inspection-mission = "unitree_quadruped_mission.cli:main"
 unitree-inspection-mission = "unitree_quadruped_mission.cli:main"
 
 [tool.setuptools.packages.find]

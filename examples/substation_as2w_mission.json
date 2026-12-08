@@ -1,0 +1,81 @@
+{
+  "mission_id": "substation-220kv-as2w-loop-01",
+  "robot_model": "As2-W",
+  "site_hazard_class": "substation_hv",
+  "payload_mass_kg": 8.5,
+  "start_battery_pct": 92.0,
+  "geofences": [
+    {
+      "zone_id": "hv-busbar-exclusion",
+      "kind": "exclusion",
+      "shape": "polygon",
+      "hazard": "220kv_live_busbar",
+      "vertices": [[12.0, 8.0], [22.0, 8.0], [22.0, 18.0], [12.0, 18.0]]
+    },
+    {
+      "zone_id": "sf6-breaker-caution",
+      "kind": "caution",
+      "shape": "circle",
+      "hazard": "high_voltage_switchyard",
+      "center_x_m": 28.0,
+      "center_y_m": 5.0,
+      "radius_m": 4.0,
+      "max_speed_mps": 0.9
+    }
+  ],
+  "waypoints": [
+    {
+      "waypoint_id": "dock_substation",
+      "x_m": 0.0,
+      "y_m": 0.0,
+      "z_m": 0.0,
+      "task_type": "dock",
+      "dwell_s": 4.0
+    },
+    {
+      "waypoint_id": "transformer_bay_a",
+      "x_m": 6.0,
+      "y_m": 3.0,
+      "z_m": 0.0,
+      "task_type": "thermal_hotspot",
+      "dwell_s": 12.0,
+      "max_speed_mps": 1.2
+    },
+    {
+      "waypoint_id": "sf6_breaker_gauge_01",
+      "x_m": 28.0,
+      "y_m": 5.0,
+      "z_m": 0.0,
+      "task_type": "analog_gauge",
+      "dwell_s": 14.0,
+      "max_speed_mps": 0.85
+    },
+    {
+      "waypoint_id": "switchgear_gas_bay",
+      "x_m": 28.0,
+      "y_m": 24.0,
+      "z_m": 0.0,
+      "task_type": "gas_sniff",
+      "dwell_s": 12.0,
+      "max_speed_mps": 0.85
+    },
+    {
+      "waypoint_id": "north_feeder_thermal",
+      "x_m": 6.0,
+      "y_m": 23.0,
+      "z_m": 0.0,
+      "task_type": "thermal_hotspot",
+      "dwell_s": 12.0,
+      "max_speed_mps": 1.2
+    },
+    {
+      "waypoint_id": "dock_substation_return",
+      "x_m": 0.0,
+      "y_m": 0.0,
+      "z_m": 0.0,
+      "task_type": "dock",
+      "dwell_s": 4.0,
+      "max_speed_mps": 1.2
+    }
+  ]
+}

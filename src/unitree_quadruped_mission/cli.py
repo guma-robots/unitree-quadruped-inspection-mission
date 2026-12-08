@@ -1,4 +1,4 @@
-"""Zero-dependency CLI for Unitree industrial quadruped inspection mission verification."""
+"""Zero-dependency CLI for Unitree industrial quadruped inspection mission verification, simulation, and Nav2 export."""
 
 from __future__ import annotations
 
@@ -9,9 +9,12 @@ from typing import Sequence
 
 from .inspection_schema import validate_inspection_report
 from .json_io import StrictJSONError, strict_json_dumps, strict_json_loads
+from .nav2_export import export_nav2_follow_waypoints_yaml, export_nav2_keepout_yaml
 from .planner import InspectionMission, validate_mission
 from .profiles import BUILTIN_PROFILES, ValidationError
 from .replay import replay_telemetry_lines
+from .server import create_inspection_server
+from .simulator import load_preset_mission
 
 
 def _load_json_file(path_str: str) -> dict:
@@ -35,12 +38,27 @@ def _emit_json(payload: dict) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="unitree-inspection-mission",
-        description="Unitree B2/B2-Ex/As2-W/Go2-W industrial inspection mission planner and replay auditor.",
+        prog="inspection-mission",
+        description="Unitree B2/B2-Ex/As2-W/Go2-W industrial inspection mission simulator, Nav2 exporter, and replay auditor.",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
     sub.add_parser("profiles", help="Print built-in Unitree industrial quadruped planning profiles.")
+
+    p_srv = sub.add_parser("serve", help="Start the local HTTP + SSE oilfield/substation digital-twin inspection console.")
+    p_srv.add_argument("--preset", choices=["oilfield", "substation"], default="oilfield", help="Built-in mission preset (default: oilfield).")
+    p_srv.add_argument("--mission", default=None, help="Optional path to a custom mission JSON file (overrides --preset).")
+    p_srv.add_argument("--host", default="127.0.0.1", help="IPv4 loopback bind host (default: 127.0.0.1).")
+    p_srv.add_argument("--port", type=int, default=8890, help="Bind port (default: 8890).")
+    p_srv.add_argument("--sim-speed", type=float, default=2.5, help="Simulation speed multiplier in [0.25, 20.0] (default: 2.5).")
+    p_srv.add_argument("--auth-token", default=None, help="Optional Bearer token to require on state/command/export/SSE routes.")
+
+    p_nav2 = sub.add_parser("export-nav2", help="Export a validated mission to ROS 2 Nav2 FollowWaypoints YAML.")
+    p_nav2.add_argument("--preset", choices=["oilfield", "substation"], default="oilfield", help="Built-in mission preset (default: oilfield).")
+    p_nav2.add_argument("--mission", default=None, help="Optional path to a mission JSON file (overrides --preset).")
+    p_nav2.add_argument("--frame-id", default="map", help="ROS 2 TF frame_id for PoseStamped headers (default: map).")
+    p_nav2.add_argument("--out", default=None, help="Optional output YAML file path for native Nav2 FollowWaypoints goal (defaults to stdout).")
+    p_nav2.add_argument("--keepout-out", default=None, help="Optional companion YAML output path for 3D keepout zones and waypoint metadata.")
 
     p_mission = sub.add_parser("validate-mission", help="Validate a waypoint mission and geofence JSON file.")
     p_mission.add_argument("mission_json", help="Path to mission JSON file.")
@@ -62,24 +80,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_replay = sub.add_parser("replay", help="Deterministically audit JSONL telemetry against a mission plan.")
     p_replay.add_argument("mission_json", help="Path to mission JSON file.")
     p_replay.add_argument("telemetry_jsonl", help="Path to JSONL telemetry trace.")
-    p_replay.add_argument(
-        "--reference-now-ms",
-        type=int,
-        default=None,
-        help="Explicit replay reference timestamp in epoch milliseconds.",
-    )
-    p_replay.add_argument(
-        "--max-stale-ms",
-        type=int,
-        default=None,
-        help="Maximum allowed age of final frame relative to --reference-now-ms.",
-    )
-    p_replay.add_argument(
-        "--max-future-skew-ms",
-        type=int,
-        default=None,
-        help="Maximum allowed future clock skew relative to --reference-now-ms (requires --reference-now-ms).",
-    )
+    p_replay.add_argument("--reference-now-ms", type=int, default=None, help="Explicit replay reference timestamp in epoch ms.")
+    p_replay.add_argument("--max-stale-ms", type=int, default=None, help="Max allowed age of final frame relative to --reference-now-ms.")
+    p_replay.add_argument("--max-future-skew-ms", type=int, default=None, help="Max allowed future clock skew relative to --reference-now-ms.")
     return parser
 
 
@@ -88,12 +91,56 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         args = parser.parse_args(argv)
     except SystemExit as exc:
-        code = exc.code if isinstance(exc.code, int) else 2
-        return code
+        return exc.code if isinstance(exc.code, int) else 2
 
     try:
         if args.command == "profiles":
             _emit_json({"profiles": {k: v.to_dict() for k, v in BUILTIN_PROFILES.items()}})
+            return 0
+
+        if args.command == "serve":
+            mission_obj = InspectionMission.from_dict(_load_json_file(args.mission)) if args.mission else None
+            server = create_inspection_server(
+                mission=mission_obj,
+                preset=args.preset,
+                host=args.host,
+                port=args.port,
+                sim_speed=args.sim_speed,
+                auth_token=args.auth_token,
+            )
+            actual_host, actual_port = server.server_address[:2]
+            h = server.simulator.get_health()
+            print(
+                f"[inspection-mission v2.0.0] preset={h['preset']} robot={h['robot_model']} "
+                f"mission={h['mission_id']} auth_required={bool(server.auth_token)} "
+                f"listening on http://{actual_host}:{actual_port}",
+                flush=True,
+            )
+            try:
+                server.serve_forever(poll_interval=0.2)
+            except KeyboardInterrupt:
+                pass
+            finally:
+                server.shutdown()
+                server.simulator.stop()
+                server.server_close()
+            return 0
+
+        if args.command == "export-nav2":
+            mission_obj = (
+                InspectionMission.from_dict(_load_json_file(args.mission))
+                if args.mission
+                else load_preset_mission(args.preset)
+            )
+            yaml_txt = export_nav2_follow_waypoints_yaml(mission_obj, frame_id=args.frame_id)
+            if args.keepout_out:
+                keepout_txt = export_nav2_keepout_yaml(mission_obj, frame_id=args.frame_id)
+                Path(args.keepout_out).write_text(keepout_txt, encoding="utf-8")
+            if args.out:
+                Path(args.out).write_text(yaml_txt, encoding="utf-8")
+                _emit_json({"exported": True, "mission_id": mission_obj.mission_id, "out": str(args.out), "bytes": len(yaml_txt)})
+            else:
+                sys.stdout.write(yaml_txt)
             return 0
 
         if args.command == "validate-mission":
@@ -132,10 +179,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0 if audit.passed else 1
 
         return 2
-    except (ValidationError, OverflowError) as exc:
+    except (ValidationError, ValueError, OverflowError) as exc:
         _emit_json({"error": "validation_error", "detail": str(exc)})
         return 1
-    except RuntimeError as exc:
+    except (RuntimeError, OSError) as exc:
         _emit_json({"error": "input_error", "detail": str(exc)})
         return 2
 
