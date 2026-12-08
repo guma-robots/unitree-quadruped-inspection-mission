@@ -1,97 +1,150 @@
-# unitree-quadruped-inspection-mission
+<div align="center">
 
-Zero-dependency Python 3.10+ mission planning, hazardous-zone geofence verification, industrial payload report validation, and offline fail-closed telemetry replay toolkit for **Unitree B2, B2-Ex, As2-W, and Go2-W** quadruped inspection deployments in oilfields, high-voltage substations, and emergency fire-response sites.
+<a href="https://github.com/guma-robots/guma-unitree-devkit">
+  <img src="https://img.shields.io/badge/%E2%AD%90_Part_of-GUMA_Unitree_Toolkit_(guma--unitree--devkit)-F59E0B?style=for-the-badge" alt="Part of GUMA Unitree Toolkit">
+</a>
 
-![Architecture](docs/architecture.svg)
+<h1>Unitree Quadruped Inspection Mission</h1>
 
-## Why This Exists
+<p><strong>Autonomous patrol mission planner, 3D hazard geofences &amp; thermal/gas inspection reporting for Unitree B2, B2-Ex, As2-W &amp; Go2-W quadrupeds.</strong></p>
 
-Industrial quadruped deployments fail most often at the **mission-planning and safety-envelope boundary** before a single motor command reaches the field:
+<p>
+  <span>🌎 <strong>English</strong></span> |
+  <a href="README_zh.md">🇨🇳 简体中文</a>
+</p>
 
-- Assigning a non-Ex-eligible model (`B2`, `As2-W`, `Go2-W`) to a Zone-1 oilfield loop instead of `B2-Ex`.
-- Leaving out starting battery, payload mass, or a closed return-to-dock leg while assuming a route has sufficient reserve.
-- Placing two individually valid waypoints whose straight transit leg slices through a flare pit, high-voltage bay, or toxic gas exclusion zone.
-- Accepting duplicate JSON keys, silent `NaN`/`Inf` telemetry, missing gas channels, mismatched gauge units, self-weakened thermal alert thresholds, or contradictory `mode="estop"` + `estop_active=false` frames during post-mission audits.
+<p>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-2563EB?style=flat-square" alt="License"></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"></a>
+  <img src="https://img.shields.io/badge/Unitree-B2--Ex%20%7C%20B2%20%7C%20As2--W%20%7C%20Go2--W-0F172A?style=flat-square" alt="Unitree Quadrupeds">
+  <a href="https://www.lllrobots.com/studio-demo/?lang=en&utm_source=github&utm_medium=readme&utm_campaign=unitree-quadruped-inspection-mission"><img src="https://img.shields.io/badge/3D_Sandbox-Try_Free_Online-16A34A?style=flat-square" alt="3D Sandbox"></a>
+  <a href="https://github.com/guma-robots/guma-unitree-devkit"><img src="https://img.shields.io/badge/Toolkit-All--in--One_CLI-7C3AED?style=flat-square" alt="GUMA Unitree Toolkit"></a>
+</p>
 
-`unitree-quadruped-inspection-mission` provides deterministic, zero-dependency, offline-verifiable safety gates and replay diagnostics that run cleanly in CI/CD, field laptops, or edge pre-flight checks.
+<p>
+  <a href="#-live-demos"><strong>Live Demos</strong></a> ·
+  <a href="#-quickstart-30-seconds"><strong>Quickstart</strong></a> ·
+  <a href="#-supported-unitree-quadrupeds"><strong>Supported Robots</strong></a> ·
+  <a href="#-whats-included"><strong>What's Included</strong></a> ·
+  <a href="#-guma-robots-studio"><strong>GUMA Robots Studio</strong></a>
+</p>
 
-> **Engineering Notice**: Built-in robot profiles (`B2`, `B2-Ex`, `As2-W`, `Go2-W`) are immutable, conservative software planning envelopes (e.g., `B2-Ex`: `1.0 m/s`, `30°`, `IP66`; `As2-W`: `15 kg` payload cap). They enforce **model eligibility**, not physical site certification. Operators must independently verify installed robot/payload ATEX/IECEx certificates, OEM datasheets, and physical clearances before live deployment.
+</div>
 
-## Key Capabilities
+---
 
-| Module | Responsibility |
-| --- | --- |
-| `json_io.py` | Strict JSON decoder and serializer (`strict_json_loads` / `strict_json_dumps`) rejecting duplicate keys, `NaN`/`Infinity`, oversized integers, and excessive nesting, with `allow_nan=False` output. |
-| `profiles.py` | Strict finite-number and bounded-coordinate (`±1e6 m`) parsers plus an immutable `BUILTIN_PROFILES` registry (`B2`, `B2-Ex`, `As2-W`, `Go2-W`) where custom profiles may only tighten limits. |
-| `geofence.py` | 2D/3D simple-polygon (rejecting self-intersections, repeated vertices, and collinear fold-backs) and circular geofences with boundary-inclusive checks, consistent Z-tolerance clipping, overflow-safe circle math, and **transit-segment intersection blocking**. |
-| `planner.py` | Closed dock-to-dock waypoint validator: Zone-1 Ex model eligibility gate, fire-emergency heavy-duty gate, explicit starting battery & payload requirements, per-leg slope/step/speed/caution checks, and finite return-to-dock reserve budgeting. |
-| `inspection_schema.py` | Deterministic report validator with report-wide `capture_id` uniqueness, trusted-policy thermal thresholds (captures cannot raise ceilings), gauge-type unit enforcement, calibration missing/expiry advisories, OCR confidence floor, and mandatory 4-channel gas readings (`CH4 %LEL`, `H2S`, `CO`, `O2`). |
-| `replay.py` | Fail-closed JSONL telemetry replay auditor: strict monotonic clock, explicit `reference_now_ms` for staleness/future-skew checks, kinematic position/time speed consistency, consecutive-frame geofence segment checks, mandatory hazardous-site gas/thermal channels, and distinct `trust_broken`, `estop_latched`, and `safety_abort_latched` policies. |
-| `cli.py` | Stdlib CLI (`profiles`, `validate-mission`, `validate-report`, `replay`) with strict JSON output and deterministic exit codes. |
+## 🎬 Live Demos
 
-## Post-Latch Replay Motion Policy
+> Click any preview below to watch the full **1080p HD clip**.
 
-- **`estop_latched`**: Preserved immediately even if other fields on that frame are corrupt. Any subsequent frame with `speed_mps > 0.05`, `mode not in {docked, abort, estop}`, or `estop_active=false` emits `MOTION_OR_EXECUTION_DURING_ESTOP`.
-- **`trust_broken`**: Triggered by malformed JSONL, missing mandatory channels, contradictory E-stop, or timestamp violations. Any subsequent motion (`speed_mps > 0.05`) or active mode outside `{docked, abort, estop}` emits `UNSAFE_OPERATION_WITH_BROKEN_TRUST`.
-- **`safety_abort_latched`**: Triggered by exclusion-zone breach, critical gas alarm, or thermal ceiling breach (`max_thermal_c >= thermal_abort_c`). When neither `estop_latched` nor `trust_broken` is active, only stopped modes or controlled retreat (`mode="return_home"` at `<= min(0.5 m/s, profile.max_speed_mps)` clear of exclusion zones) is permitted.
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://www.lllrobots.com/assets/github-media/vid_as2w_oilfield_mission_1080p.mp4">
+        <img src="https://www.lllrobots.com/assets/github-media/gif_as2w_oilfield_mission.gif" width="100%" alt="Unitree As2-W Oilfield Patrol and Sour-Gas Retreat">
+      </a><br>
+      <strong>Unitree As2-W Oilfield Patrol &amp; Gas Retreat</strong><br>
+      <sub>Autonomous wellpad inspection loop with sour-gas hazard avoidance (click for 1080p)</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://www.lllrobots.com/assets/github-media/vid_semantic_map_studio_1080p.mp4">
+        <img src="https://www.lllrobots.com/assets/github-media/gif_semantic_map_studio.gif" width="100%" alt="3D Geofence and Multi-Zone Patrol Map in GUMA Robots Studio">
+      </a><br>
+      <strong>3D Geofences &amp; Multi-Zone Patrol Map</strong><br>
+      <sub>Live 3D point cloud, keep-out zones &amp; dock-to-dock routes in GUMA Robots Studio (click for 1080p)</sub>
+    </td>
+  </tr>
+</table>
 
-## Quickstart (Zero Dependencies)
+---
 
-Requires Python `>= 3.10` with standard library only:
+## ⚡ Quickstart (30 Seconds)
 
-```bash
-# 1. Inspect immutable built-in Unitree quadruped planning profiles
-PYTHONPATH=src python3 -B -m unitree_quadruped_mission profiles
-
-# 2. Validate a B2-Ex Zone-1 oilfield dock-to-dock mission & geofences
-PYTHONPATH=src python3 -B -m unitree_quadruped_mission validate-mission \
-  examples/oilfield_b2_ex_mission.json
-
-# 3. Validate a substation thermal + SF6 gauge + gas inspection report
-PYTHONPATH=src python3 -B -m unitree_quadruped_mission validate-report \
-  examples/substation_as2w_report.json
-
-# 4. Replay nominal vs. fault telemetry against mission geofences & kinematics
-PYTHONPATH=src python3 -B -m unitree_quadruped_mission replay \
-  examples/oilfield_b2_ex_mission.json \
-  examples/oilfield_replay_nominal.jsonl \
-  --reference-now-ms 1770000135000 --max-stale-ms 15000
-
-PYTHONPATH=src python3 -B -m unitree_quadruped_mission replay \
-  examples/oilfield_b2_ex_mission.json \
-  examples/oilfield_replay_geofence_breach.jsonl
-```
-
-Or install locally in editable mode:
+Runs out of the box on Python 3.10+ with pure standard library — no heavy installs needed:
 
 ```bash
+# 1. Install the mission CLI
 pip install -e .
-unitree-inspection-mission profiles
+
+# 2. Check a Unitree B2-Ex oilfield patrol route, battery reserve & 3D geofences
+unitree-inspection-mission validate-mission examples/oilfield_b2_ex_mission.json
+
+# 3. Audit a substation thermal + SF6 gauge + 4-channel gas report & replay telemetry
+unitree-inspection-mission validate-report examples/substation_as2w_report.json
+unitree-inspection-mission replay examples/oilfield_b2_ex_mission.json examples/oilfield_replay_nominal.jsonl \
+  --reference-now-ms 1770000135000 --max-stale-ms 15000
 ```
 
-## Running the Offline Test Suite
-
-All unit tests run completely offline without writing temporary files:
+Want to inspect built-in robot limits or test a geofence-breach trace?
 
 ```bash
-PYTHONPATH=src python3 -B -m unittest discover -s tests -v
+unitree-inspection-mission profiles
+unitree-inspection-mission replay examples/oilfield_b2_ex_mission.json examples/oilfield_replay_geofence_breach.jsonl
 ```
 
-## Exit Code Contract
+---
 
-- `0`: `profiles` succeeded; `validate-mission` or `replay` passed all safety, kinematic, and schema checks; or `validate-report` passed schema validation (note: critical thermal/gauge/gas anomalies are always included in the JSON output and only switch `validate-report` from exit `0` to exit `1` when `--fail-on-critical` is passed).
-- `1`: Safety policy violation, geofence breach, model eligibility mismatch, schema error, empty or malformed JSONL telemetry frame(s) in `replay`, or `validate-report --fail-on-critical` with one or more critical anomalies.
-- `2`: Unreadable/non-UTF-8 file, malformed top-level JSON document (`mission_json` / `report_json`, including duplicate keys, non-finite floats, oversized integers, or excessive nesting), or CLI usage error.
+## 🤖 Supported Unitree Quadrupeds
 
-## Related Open-Source Repositories (`guma-robots`)
+<p align="center">
+  <img src="https://www.lllrobots.com/assets/github-media/hardware_support_matrix.png" width="100%" alt="Supported Unitree Whole-Robot Matrix">
+</p>
 
-- [`guma-unitree-devkit`](https://github.com/guma-robots/guma-unitree-devkit) — Unified Unitree developer CLI & preflight toolkit
-- [`unitree-layered-semantic-map`](https://github.com/guma-robots/unitree-layered-semantic-map) — Multi-floor semantic map & 6-tool geofence reference schema
-- [`unitree-app-bridge-sdk`](https://github.com/guma-robots/unitree-app-bridge-sdk) — App/DDS state bridge schema & safety-gated task orchestrator
-- [`unitree-embodied-brain-v1`](https://github.com/guma-robots/unitree-embodied-brain-v1) — Embodied task planner & fail-closed safety guardrails
+| Platform | Typical Industrial Deployment | Built-In Planning Envelope |
+| --- | --- | --- |
+| **Unitree B2-Ex** | Zone-1 oilfield, chemical plant & explosive-gas patrol | Explosion-proof model check, `1.0 m/s`, `30°` slope, `IP66` |
+| **Unitree B2** | Heavy-duty substation, tunnel & factory yard patrol | High-payload dock-to-dock loops & thermal/acoustic inspection |
+| **Unitree As2-W** | Wheeled-legged agile industrial & campus inspection | Fast flat-ground patrol (`15 kg` payload cap, `EDU` tier for SDK2) |
+| **Unitree Go2-W** | Lightweight indoor/outdoor perimeter & rack checks | Compact agile loops & dock return-home reserve planning |
 
-## License & Commercial Support
+---
 
-Licensed under the **Apache License 2.0** ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)).
+## 🧩 What's Included
 
-For commercial multi-robot fleet orchestration (**GUMA Robots Studio**), Shanghai Experience Center demonstrations, or complete-robot industrial inspection quotes (**Written Quote in 1 Business Day** for Unitree B2 / B2-Ex / As2 / Go2 platforms), see [`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md).
+| Module | What It Solves |
+| --- | --- |
+| **`planner.py`** | Validates closed dock-to-dock patrol routes, battery & payload budgets, slope/step/speed envelopes, and Zone-1 `B2-Ex` model eligibility. |
+| **`geofence.py`** | Enforces 2D/3D polygon and circular keep-out zones (flare pits, high-voltage bays, H2S areas) — including full transit-segment crossing checks. |
+| **`inspection_schema.py`** | Validates thermal cameras, industrial gauge units (`SF6`, pressure, temperature), OCR confidence, calibration dates, and 4-channel gas sensors (`CH4 %LEL`, `H2S`, `CO`, `O2`). |
+| **`replay.py`** | Audits recorded JSONL telemetry for clock drift, kinematic speed spikes, geofence breaches, and safe post-abort retreat / E-stop behavior. |
+| **`profiles.py` & `cli.py`** | Built-in Unitree quadruped envelopes (`B2`, `B2-Ex`, `As2-W`, `Go2-W`) and a clean JSON CLI (`profiles`, `validate-mission`, `validate-report`, `replay`). |
+
+---
+
+## 🚀 GUMA Robots Studio (Turnkey Fleet Deployment)
+
+<p align="center">
+  <img src="https://www.lllrobots.com/assets/github-media/studio_ui_showcase.png" width="100%" alt="GUMA Robots Studio and GUMA Motion Studio Interface">
+</p>
+
+Looking for turnkey multi-robot patrol software or genuine Unitree complete robots (**Unitree B2-Ex, B2, As2-W, Go2-W, G1 EDU, H2-X**)?
+
+- **Try the Zero-Login 3D Sandbox**: [GUMA Robots Studio 3D Demo](https://www.lllrobots.com/studio-demo/?lang=en&utm_source=github&utm_medium=readme&utm_campaign=unitree-quadruped-inspection-mission)
+- **Complete-Robot Quotes (Written Quote Within 1 Business Day, EXW / FOB / DDP)**: [Request a Quote](https://www.lllrobots.com/en/contact.html?source=b2-ex&utm_source=github&utm_medium=readme&utm_campaign=unitree-quadruped-inspection-mission#rfq-form)
+- **Shanghai Experience Center**: [Book a Live Demo](https://www.lllrobots.com/en/shanghai-showroom.html?utm_source=github&utm_medium=readme&utm_campaign=unitree-quadruped-inspection-mission) (1F, Bldg 3, Zone B, Lane 188 Yizhou Rd, Shanghai)
+- **Direct Desk**: WhatsApp [+86 199 0379 9558](https://wa.me/8619903799558?text=Hi%20GUMA%20Robots%2C%20I%20found%20unitree-quadruped-inspection-mission%20on%20GitHub%20and%20would%20like%20a%20Unitree%20B2-Ex%2FAs2-W%20inspection%20quote.) · Hotline `+86 400-160-6010`
+
+---
+
+## ⚠️ Hardware Safety Note
+
+- All CLI tools run locally on mission/report/telemetry files without commanding physical motors.
+- Built-in profiles check **model eligibility and conservative planning envelopes**, not physical site ATEX/IECEx certification — always verify installed robot/payload certificates, OEM datasheets, and an independent hardware E-stop before live hazardous-area deployment.
+- Note that `Unitree As2 AIR / PRO` consumer tiers do not support SDK2 secondary development; select `EDU` or industrial editions for custom autonomy.
+
+<details>
+<summary><strong>Development &amp; Testing</strong></summary>
+
+```bash
+# Run the full offline test suite
+PYTHONPATH=src python3 -IB -m unittest discover -s tests -v
+```
+
+- **CLI exit codes**: `0` = valid/passed (`validate-report` adds `--fail-on-critical` to fail on critical anomalies), `1` = safety/geofence/schema/telemetry violation, `2` = unreadable/malformed JSON or CLI usage error.
+- **Related Ecosystem**: See the all-in-one [**GUMA Unitree Toolkit (`guma-unitree-devkit`)**](https://github.com/guma-robots/guma-unitree-devkit) and [**9-Layer Semantic Map (`unitree-layered-semantic-map`)**](https://github.com/guma-robots/unitree-layered-semantic-map).
+
+</details>
+
+## License
+
+Licensed under the **Apache License 2.0** ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)). Commercial studio and complete-robot terms are outlined in [`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md).

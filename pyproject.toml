@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "unitree-quadruped-inspection-mission"
-version = "1.0.0"
-description = "Zero-dependency Unitree B2/B2-Ex/As2-W/Go2-W industrial quadruped inspection mission planner, hazardous-zone geofence guard, thermal/gauge/gas schema validator, and offline replay auditor."
+version = "1.0.1"
+description = "Autonomous patrol mission planner, 3D hazard geofences, and thermal/gas inspection reporting for Unitree B2, B2-Ex, As2-W, and Go2-W quadrupeds."
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.10"
