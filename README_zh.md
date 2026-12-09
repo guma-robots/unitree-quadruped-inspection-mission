@@ -72,6 +72,31 @@ inspection-mission validate-report examples/substation_as2w_report.json
 python3 -IB -m unittest discover -s tests -v
 ```
 
+## 🏭 三大工业场景可运行任务模板（JSON / YAML 零依赖直跑）
+
+所有模板均内置纯 Python 严格解析与校验（无需 PyYAML），直接支持 `validate-mission`、`export-nav2` 与 `serve --mission`：
+
+| 工业场景 | 任务模板路径 | 推荐平台 | 场站等级 | 核心工程覆盖 | 工程方案文档 |
+| --- | --- | --- | --- | --- | --- |
+| **油气田防爆巡检** | [`examples/oilfield_b2_ex_mission.json`](examples/oilfield_b2_ex_mission.json) | `B2-Ex` | `oilfield_zone1_explosive` | 火炬区禁行围栏、分离器限速区、红外测温 + 四合一气体、防爆机型资格门控 | [油气巡检方案](https://www.lllrobots.com/solutions/oil-gas-inspection.html) |
+| **重载厂区四足物流** | [`missions/quadruped_logistics_campus.yaml`](missions/quadruped_logistics_campus.yaml) | `B2`（`32 kg`） | `general_industrial` | 叉车主通道/行车禁行围栏、雨雪坡道限速、门禁/电梯厅联动、`0.20 m` 门槛爬越 | [机器狗物流方案](https://www.lllrobots.com/solutions/quadruped-logistics.html) |
+| **500 kV 电网变电站** | [`missions/power_grid_substation_500kv.yaml`](missions/power_grid_substation_500kv.yaml) | `B2`（`14.5 kg`） | `substation_hv` | 500 kV 主变/GIS 母线禁行围栏、套管红外测温、SF6 断路器表计、电缆隧道局放与气体检查 | [电网巡检方案](https://www.lllrobots.com/solutions/power-grid-inspection.html) |
+
+```bash
+# 直接校验可运行 YAML 工程任务模板（零第三方依赖）
+inspection-mission validate-mission missions/quadruped_logistics_campus.yaml
+inspection-mission validate-mission missions/power_grid_substation_500kv.yaml
+
+# 导出 ROS 2 Nav2 FollowWaypoints 与 3D 电子围栏
+inspection-mission export-nav2 --mission missions/quadruped_logistics_campus.yaml --out logistics_nav2.yaml --keepout-out logistics_keepout.yaml
+inspection-mission export-nav2 --mission missions/power_grid_substation_500kv.yaml --out grid_500kv_nav2.yaml --keepout-out grid_500kv_keepout.yaml
+
+# 启动本地数字孪生浏览器控制台
+inspection-mission serve --mission missions/power_grid_substation_500kv.yaml --port 8890
+```
+
+> **客户现场保密（NDA）说明**：因能源、电网及制造客户场站涉密协议要求，本仓库不公开真实涉密客户场站坐标与在运生产工位；仓库内视觉演示与任务模板均基于 1:1 数字孪生渲染演示、脱敏合成坐标系及非涉密实机测试画面构建。
+
 ## 🔐 本地安全与现场安全说明
 
 - `inspection-mission serve` 严格仅绑定 IPv4 回环地址（`127.0.0.1`，`localhost` 自动规范化为 `127.0.0.1`；远程查看请走 `ssh -L 8890:127.0.0.1:8890` 或 TLS 反向代理）。配置 `--auth-token` 时，页面壳（`/`）与轻量状态探针（`/api/v1/health`）保持可访问用于 UI 引导，其余状态/导出/SSE/控制接口均强制校验 **`Authorization: Bearer` 请求头鉴权**。

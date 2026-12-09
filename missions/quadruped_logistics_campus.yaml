@@ -1,0 +1,132 @@
+# Heavy-Payload Cross-Building Quadruped Campus Logistics Mission Template
+# Platform: Unitree B2 (IP67, 40 kg continuous payload envelope, 0.25 m step climb)
+# Stack reference: GUMA Robots Studio (L0-L6 3D semantic map, 3.4 mm CAD alignment,
+#                  access-gate & elevator interlock waypoints, autonomous dock return)
+# Confidentiality notice: Client manufacturing campus coordinates and floorplans are
+# anonymized into a 1:1 synthetic local-site frame under customer site NDA.
+#
+# Run offline preflight validation:
+#   inspection-mission validate-mission missions/quadruped_logistics_campus.yaml
+# Export ROS 2 Nav2 FollowWaypoints YAML + 3D keepout zones:
+#   inspection-mission export-nav2 --mission missions/quadruped_logistics_campus.yaml --out logistics_nav2.yaml
+# Launch local digital-twin console:
+#   inspection-mission serve --mission missions/quadruped_logistics_campus.yaml --port 8890
+
+mission_id: "campus-b2-heavy-logistics-loop-01"
+robot_model: "B2"
+site_hazard_class: "general_industrial"
+payload_mass_kg: 32.0
+start_battery_pct: 95.0
+
+geofences:
+  - zone_id: "forklift-main-aisle-exclusion"
+    kind: "exclusion"
+    shape: "polygon"
+    hazard: "heavy_forklift_arterial_lane"
+    vertices:
+      - [14.0, 10.0]
+      - [30.0, 10.0]
+      - [30.0, 22.0]
+      - [14.0, 22.0]
+    z_min_m: -0.5
+    z_max_m: 4.0
+
+  - zone_id: "loading-bay-gantry-exclusion"
+    kind: "exclusion"
+    shape: "polygon"
+    hazard: "overhead_gantry_crane_drop_zone"
+    vertices:
+      - [36.0, 12.0]
+      - [44.0, 12.0]
+      - [44.0, 20.0]
+      - [36.0, 20.0]
+    z_min_m: -0.5
+    z_max_m: 6.0
+
+  - zone_id: "courtyard-rain-ramp-caution"
+    kind: "caution"
+    shape: "circle"
+    hazard: "wet_outdoor_crosswalk_and_ramp"
+    center_x_m: 22.0
+    center_y_m: 4.0
+    radius_m: 5.0
+    max_speed_mps: 1.0
+
+  - zone_id: "building-b-elevator-lobby-caution"
+    kind: "caution"
+    shape: "circle"
+    hazard: "pedestrian_access_gate_and_elevator_interlock"
+    center_x_m: 46.0
+    center_y_m: 28.0
+    radius_m: 4.5
+    max_speed_mps: 0.85
+
+waypoints:
+  - waypoint_id: "dock_warehouse_a"
+    x_m: 0.0
+    y_m: 0.0
+    z_m: 0.0
+    task_type: "dock"
+    dwell_s: 5.0
+    max_speed_mps: 1.1
+
+  - waypoint_id: "warehouse_a_tote_pickup"
+    x_m: 8.0
+    y_m: 3.0
+    z_m: 0.0
+    task_type: "analog_gauge"
+    dwell_s: 15.0
+    max_speed_mps: 1.0
+    step_height_m: 0.05
+
+  - waypoint_id: "courtyard_south_ramp_crossing"
+    x_m: 22.0
+    y_m: 4.0
+    z_m: 0.4
+    task_type: "transit"
+    dwell_s: 2.0
+    max_speed_mps: 0.95
+    step_height_m: 0.16
+
+  - waypoint_id: "building_b_access_gate_threshold"
+    x_m: 46.0
+    y_m: 6.0
+    z_m: 0.8
+    task_type: "transit"
+    dwell_s: 6.0
+    max_speed_mps: 0.95
+    step_height_m: 0.20
+
+  - waypoint_id: "building_b_elevator_lobby_transfer"
+    x_m: 46.0
+    y_m: 28.0
+    z_m: 1.2
+    task_type: "thermal_hotspot"
+    dwell_s: 18.0
+    max_speed_mps: 0.8
+    step_height_m: 0.14
+
+  - waypoint_id: "assembly_hall_line03_dropoff"
+    x_m: 32.0
+    y_m: 30.0
+    z_m: 1.2
+    task_type: "analog_gauge"
+    dwell_s: 18.0
+    max_speed_mps: 0.85
+
+  - waypoint_id: "north_covered_walkway_return"
+    x_m: 6.0
+    y_m: 28.0
+    z_m: 0.5
+    task_type: "transit"
+    dwell_s: 2.0
+    max_speed_mps: 1.2
+    step_height_m: 0.18
+
+  - waypoint_id: "dock_warehouse_a_return"
+    x_m: 0.0
+    y_m: 0.0
+    z_m: 0.0
+    task_type: "dock"
+    dwell_s: 5.0
+    max_speed_mps: 1.1

@@ -14,6 +14,7 @@ from .profiles import BUILTIN_PROFILES, RobotProfile, ValidationError, get_profi
 from .replay import ReplayAuditResult, ReplayFinding, replay_telemetry_lines
 from .server import InspectionHTTPServer, create_inspection_server
 from .simulator import BUILTIN_PRESET_DICTS, InspectionMissionSimulator, load_preset_mission
+from .yaml_io import StrictYAMLError, load_mission_file, strict_yaml_loads
 
 __version__ = "2.0.0"
 
@@ -36,6 +37,7 @@ __all__ = [
     "ReplayFinding",
     "RobotProfile",
     "StrictJSONError",
+    "StrictYAMLError",
     "ThermalPolicy",
     "ValidationError",
     "Waypoint",
@@ -44,11 +46,13 @@ __all__ = [
     "export_nav2_follow_waypoints_yaml",
     "export_nav2_keepout_yaml",
     "get_profile",
+    "load_mission_file",
     "load_preset_mission",
     "replay_telemetry_lines",
     "resolve_profile",
     "strict_json_dumps",
     "strict_json_loads",
+    "strict_yaml_loads",
     "validate_inspection_report",
     "validate_mission",
 ]

@@ -1,0 +1,139 @@
+# 500 kV High-Voltage Power Grid Substation & Cable-Tunnel Inspection Mission Template
+# Platform: Unitree B2 (IP67 all-weather switchyard patrol; 14.5 kg dual-spectrum IR +
+#           visible zoom PTZ + ultrasonic/TEV acoustic partial-discharge sensor pod)
+# Stack reference: GUMA Robots Studio (L0-L6 3D semantic map, 3.4 mm CAD alignment,
+#                  5-class virtual safety fences, scheduled thermal/gauge/PD alarms)
+# Confidentiality notice: Utility substation coordinates and bay layouts are anonymized
+# into a 1:1 synthetic local-site frame under power-grid client site NDA.
+#
+# Run offline preflight validation:
+#   inspection-mission validate-mission missions/power_grid_substation_500kv.yaml
+# Export ROS 2 Nav2 FollowWaypoints YAML + 3D keepout zones:
+#   inspection-mission export-nav2 --mission missions/power_grid_substation_500kv.yaml --out grid_500kv_nav2.yaml
+# Launch local digital-twin console:
+#   inspection-mission serve --mission missions/power_grid_substation_500kv.yaml --port 8890
+
+mission_id: "substation-500kv-b2-thermal-pd-loop-01"
+robot_model: "B2"
+site_hazard_class: "substation_hv"
+payload_mass_kg: 14.5
+start_battery_pct: 94.0
+
+geofences:
+  - zone_id: "500kv-main-transformer-bay-exclusion"
+    kind: "exclusion"
+    shape: "polygon"
+    hazard: "500kv_live_transformer_phase_clearance"
+    vertices:
+      - [12.0, 10.0]
+      - [26.0, 10.0]
+      - [26.0, 22.0]
+      - [12.0, 22.0]
+    z_min_m: -0.5
+    z_max_m: 8.0
+
+  - zone_id: "500kv-gis-busbar-exclusion"
+    kind: "exclusion"
+    shape: "polygon"
+    hazard: "500kv_live_gis_busbar_corridor"
+    vertices:
+      - [32.0, 12.0]
+      - [42.0, 12.0]
+      - [42.0, 22.0]
+      - [32.0, 22.0]
+    z_min_m: -0.5
+    z_max_m: 8.0
+
+  - zone_id: "sf6-breaker-yard-caution"
+    kind: "caution"
+    shape: "circle"
+    hazard: "high_voltage_sf6_breaker_and_disconnector_bay"
+    center_x_m: 34.0
+    center_y_m: 5.0
+    radius_m: 4.5
+    max_speed_mps: 0.85
+
+  - zone_id: "cable-tunnel-portal-caution"
+    kind: "caution"
+    shape: "circle"
+    hazard: "cable_trench_ramp_and_acoustic_pd_zone"
+    center_x_m: 28.0
+    center_y_m: 30.0
+    radius_m: 4.5
+    max_speed_mps: 0.8
+
+waypoints:
+  - waypoint_id: "dock_control_house"
+    x_m: 0.0
+    y_m: 0.0
+    z_m: 0.0
+    task_type: "dock"
+    dwell_s: 5.0
+    max_speed_mps: 1.0
+
+  - waypoint_id: "transformer_01_bushing_ir"
+    x_m: 7.0
+    y_m: 4.0
+    z_m: 0.0
+    task_type: "thermal_hotspot"
+    dwell_s: 16.0
+    max_speed_mps: 1.0
+
+  - waypoint_id: "sf6_breaker_5011_gauge_ocr"
+    x_m: 34.0
+    y_m: 5.0
+    z_m: 0.0
+    task_type: "analog_gauge"
+    dwell_s: 18.0
+    max_speed_mps: 0.8
+
+  - waypoint_id: "gis_hall_east_sf6_sniff"
+    x_m: 46.0
+    y_m: 8.0
+    z_m: 0.2
+    task_type: "gas_sniff"
+    dwell_s: 16.0
+    max_speed_mps: 0.85
+    step_height_m: 0.12
+
+  - waypoint_id: "transformer_02_arrester_ir"
+    x_m: 46.0
+    y_m: 28.0
+    z_m: 0.2
+    task_type: "thermal_hotspot"
+    dwell_s: 16.0
+    max_speed_mps: 0.9
+
+  - waypoint_id: "cable_tunnel_portal_pd_thermal"
+    x_m: 28.0
+    y_m: 30.0
+    z_m: -0.4
+    task_type: "thermal_hotspot"
+    dwell_s: 20.0
+    max_speed_mps: 0.75
+    step_height_m: 0.16
+
+  - waypoint_id: "cable_trench_vent_sf6_sniff"
+    x_m: 14.0
+    y_m: 30.0
+    z_m: -0.2
+    task_type: "gas_sniff"
+    dwell_s: 14.0
+    max_speed_mps: 0.8
+    step_height_m: 0.12
+
+  - waypoint_id: "west_switchyard_return_lane"
+    x_m: 5.0
+    y_m: 24.0
+    z_m: 0.0
+    task_type: "transit"
+    dwell_s: 2.0
+    max_speed_mps: 1.0
+
+  - waypoint_id: "dock_control_house_return"
+    x_m: 0.0
+    y_m: 0.0
+    z_m: 0.0
+    task_type: "dock"
+    dwell_s: 5.0
+    max_speed_mps: 1.0

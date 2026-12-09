@@ -73,6 +73,31 @@ curl -s http://127.0.0.1:8890/api/v1/export/audit_report.md -o shift_report.md
 curl -s -X POST http://127.0.0.1:8890/api/v1/cmd/estop
 ```
 
+## 🏭 Three Industrial Mission Templates (JSON &amp; YAML)
+
+All mission templates run locally with zero external dependencies (`validate-mission`, `export-nav2`, and `serve --mission`):
+
+| Vertical | Mission File | Platform | Hazard Class | Key Engineering Coverage | Reference Architecture |
+| --- | --- | --- | --- | --- | --- |
+| **Oil &amp; Gas Patrol** | [`examples/oilfield_b2_ex_mission.json`](examples/oilfield_b2_ex_mission.json) | `B2-Ex` | `oilfield_zone1_explosive` | Flare-pit exclusion, pressurized manifold caution, thermal + H2S/CH4/CO/O2 sniff, Ex eligibility gate | [Oil &amp; Gas Guide](https://www.lllrobots.com/en/solutions/oil-gas-inspection.html) |
+| **Heavy Campus Logistics** | [`missions/quadruped_logistics_campus.yaml`](missions/quadruped_logistics_campus.yaml) | `B2` (`32 kg`) | `general_industrial` | Forklift aisle &amp; gantry exclusions, wet outdoor ramp, access-gate / elevator lobby interlock, `0.20 m` thresholds | [Quadruped Logistics Guide](https://www.lllrobots.com/en/solutions/quadruped-logistics.html) |
+| **500 kV Power Grid** | [`missions/power_grid_substation_500kv.yaml`](missions/power_grid_substation_500kv.yaml) | `B2` (`14.5 kg`) | `substation_hv` | Live 500 kV transformer &amp; GIS busbar exclusions, bushing IR, SF6 breaker dial OCR, cable-tunnel PD &amp; gas check | [Power Grid Guide](https://www.lllrobots.com/en/solutions/power-grid-inspection.html) |
+
+```bash
+# Validate runnable YAML mission templates (zero PyYAML dependency)
+inspection-mission validate-mission missions/quadruped_logistics_campus.yaml
+inspection-mission validate-mission missions/power_grid_substation_500kv.yaml
+
+# Export ROS 2 Nav2 FollowWaypoints + 3D keepout zones from YAML
+inspection-mission export-nav2 --mission missions/quadruped_logistics_campus.yaml --out logistics_nav2.yaml --keepout-out logistics_keepout.yaml
+inspection-mission export-nav2 --mission missions/power_grid_substation_500kv.yaml --out grid_500kv_nav2.yaml --keepout-out grid_500kv_keepout.yaml
+
+# Launch local digital-twin browser console on either YAML template
+inspection-mission serve --mission missions/power_grid_substation_500kv.yaml --port 8890
+```
+
+> **Client Site Confidentiality (NDA) Note:** Due to energy, power-grid, and industrial manufacturing site NDA requirements, confidential customer facility layouts and active production workstations are never published. All visual materials and mission coordinates in this repository use 1:1 digital-twin render demonstrations, synthetic local-site coordinates, and non-confidential hardware verification footage.
+
 ## 🛠️ Offline Mission Validation, Report Audit &amp; Telemetry Replay
 
 All `v1.x` offline validators (`unitree-inspection-mission` / `inspection-mission`) remain 100% compatible:
@@ -84,8 +109,9 @@ inspection-mission validate-report examples/substation_as2w_report.json
 inspection-mission replay examples/oilfield_b2_ex_mission.json examples/oilfield_replay_nominal.jsonl \
   --reference-now-ms 1770000135000 --max-stale-ms 15000
 
-# Run full offline unit + localhost HTTP/SSE digital-twin E2E test suite
+# Run full offline unit + YAML template + localhost HTTP/SSE digital-twin E2E test suite
 python3 -IB -m unittest discover -s tests -v
+pytest -q
 ```
 
 ## 🔐 Local Server Security &amp; Hardware Safety Note

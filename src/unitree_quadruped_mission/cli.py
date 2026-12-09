@@ -15,6 +15,7 @@ from .profiles import BUILTIN_PROFILES, ValidationError
 from .replay import replay_telemetry_lines
 from .server import create_inspection_server
 from .simulator import load_preset_mission
+from .yaml_io import load_mission_file
 
 
 def _load_json_file(path_str: str) -> dict:
@@ -47,7 +48,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_srv = sub.add_parser("serve", help="Start the local HTTP + SSE oilfield/substation digital-twin inspection console.")
     p_srv.add_argument("--preset", choices=["oilfield", "substation"], default="oilfield", help="Built-in mission preset (default: oilfield).")
-    p_srv.add_argument("--mission", default=None, help="Optional path to a custom mission JSON file (overrides --preset).")
+    p_srv.add_argument("--mission", default=None, help="Optional path to a custom mission JSON/YAML file (overrides --preset).")
     p_srv.add_argument("--host", default="127.0.0.1", help="IPv4 loopback bind host (default: 127.0.0.1).")
     p_srv.add_argument("--port", type=int, default=8890, help="Bind port (default: 8890).")
     p_srv.add_argument("--sim-speed", type=float, default=2.5, help="Simulation speed multiplier in [0.25, 20.0] (default: 2.5).")
@@ -55,13 +56,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_nav2 = sub.add_parser("export-nav2", help="Export a validated mission to ROS 2 Nav2 FollowWaypoints YAML.")
     p_nav2.add_argument("--preset", choices=["oilfield", "substation"], default="oilfield", help="Built-in mission preset (default: oilfield).")
-    p_nav2.add_argument("--mission", default=None, help="Optional path to a mission JSON file (overrides --preset).")
+    p_nav2.add_argument("--mission", default=None, help="Optional path to a mission JSON/YAML file (overrides --preset).")
     p_nav2.add_argument("--frame-id", default="map", help="ROS 2 TF frame_id for PoseStamped headers (default: map).")
     p_nav2.add_argument("--out", default=None, help="Optional output YAML file path for native Nav2 FollowWaypoints goal (defaults to stdout).")
     p_nav2.add_argument("--keepout-out", default=None, help="Optional companion YAML output path for 3D keepout zones and waypoint metadata.")
 
-    p_mission = sub.add_parser("validate-mission", help="Validate a waypoint mission and geofence JSON file.")
-    p_mission.add_argument("mission_json", help="Path to mission JSON file.")
+    p_mission = sub.add_parser("validate-mission", help="Validate a waypoint mission and geofence JSON or YAML file.")
+    p_mission.add_argument("mission_json", help="Path to mission JSON or YAML file.")
 
     p_report = sub.add_parser("validate-report", help="Validate a thermal/gauge/gas inspection report JSON file.")
     p_report.add_argument("report_json", help="Path to inspection report JSON file.")
@@ -78,7 +79,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     p_replay = sub.add_parser("replay", help="Deterministically audit JSONL telemetry against a mission plan.")
-    p_replay.add_argument("mission_json", help="Path to mission JSON file.")
+    p_replay.add_argument("mission_json", help="Path to mission JSON or YAML file.")
     p_replay.add_argument("telemetry_jsonl", help="Path to JSONL telemetry trace.")
     p_replay.add_argument("--reference-now-ms", type=int, default=None, help="Explicit replay reference timestamp in epoch ms.")
     p_replay.add_argument("--max-stale-ms", type=int, default=None, help="Max allowed age of final frame relative to --reference-now-ms.")
@@ -99,7 +100,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0
 
         if args.command == "serve":
-            mission_obj = InspectionMission.from_dict(_load_json_file(args.mission)) if args.mission else None
+            mission_obj = InspectionMission.from_dict(load_mission_file(args.mission)) if args.mission else None
             server = create_inspection_server(
                 mission=mission_obj,
                 preset=args.preset,
@@ -128,7 +129,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         if args.command == "export-nav2":
             mission_obj = (
-                InspectionMission.from_dict(_load_json_file(args.mission))
+                InspectionMission.from_dict(load_mission_file(args.mission))
                 if args.mission
                 else load_preset_mission(args.preset)
             )
@@ -144,7 +145,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0
 
         if args.command == "validate-mission":
-            mission_dict = _load_json_file(args.mission_json)
+            mission_dict = load_mission_file(args.mission_json)
             mission = InspectionMission.from_dict(mission_dict)
             result = validate_mission(mission)
             _emit_json(result.to_dict())
@@ -161,7 +162,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0
 
         if args.command == "replay":
-            mission_dict = _load_json_file(args.mission_json)
+            mission_dict = load_mission_file(args.mission_json)
             mission = InspectionMission.from_dict(mission_dict)
             telemetry_path = Path(args.telemetry_jsonl)
             try:
