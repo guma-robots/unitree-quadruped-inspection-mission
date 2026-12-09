@@ -36,6 +36,12 @@
   </tr>
 </table>
 
+<p>
+  <strong>工业四足巡检真机实拍总览（1080P · 34.5 秒 · 纯英文技术标注）：</strong>
+  <a href="https://www.lllrobots.com/assets/github-media/vid_quadruped_industrial_inspection_en_1080p.mp4">观看 1080P 真机实拍（MP4）</a>
+  &mdash; 宇树 As2-W / B2 / B2-Ex 油田与变电站现场巡检、二开型号边界（<code>As2 X/EDU</code> vs. <code>AIR/PRO</code>）及 <a href="https://github.com/guma-robots/guma-robots-studio"><code>GUMA Robots Studio</code></a> <code>L0–L6</code> 三维语义地图与 5 类虚拟安全围栏。
+</p>
+
 </div>
 
 ## ⚡ 3 秒极速运行（数字孪生巡检控制台 + Nav2 航点导出）

@@ -36,6 +36,12 @@
   </tr>
 </table>
 
+<p>
+  <strong>Industrial Patrol Overview (1080p, 34.5 s):</strong>
+  <a href="https://www.lllrobots.com/assets/github-media/vid_quadruped_industrial_inspection_en_1080p.mp4">Watch Real-Hardware Film (MP4)</a>
+  &mdash; Unitree As2-W / B2 / B2-Ex oilfield &amp; substation patrol, SDK boundary checklist (<code>As2 X/EDU</code> vs. <code>AIR/PRO</code>), and <a href="https://github.com/guma-robots/guma-robots-studio"><code>GUMA Robots Studio</code></a> <code>L0–L6</code> 3D semantic map with 5 virtual safety fences.
+</p>
+
 </div>
 
 ## ⚡ 3-Second Quickstart (Digital-Twin Inspection Console + Nav2 Export)
