@@ -37,9 +37,11 @@
 </table>
 
 <p>
-  <strong>工业四足巡检真机实拍总览（1080P · 34.5 秒 · 纯英文技术标注）：</strong>
-  <a href="https://www.lllrobots.com/assets/github-media/vid_quadruped_industrial_inspection_en_1080p.mp4">观看 1080P 真机实拍（MP4）</a>
-  &mdash; 宇树 As2-W / B2 / B2-Ex 油田与变电站现场巡检、二开型号边界（<code>As2 X/EDU</code> vs. <code>AIR/PRO</code>）及 <a href="https://github.com/guma-robots/guma-robots-studio"><code>GUMA Robots Studio</code></a> <code>L0–L6</code> 三维语义地图与 5 类虚拟安全围栏。
+  <strong>三大工业场景 1080P 工程实拍与 1:1 保密数字孪生渲染演示（纯英文技术标注 · MP4）：</strong><br>
+  <a href="https://www.lllrobots.com/assets/github-media/vid_quadruped_industrial_inspection_en_1080p.mp4">油气田防爆巡检实拍（34.5 秒）</a> ·
+  <a href="https://www.lllrobots.com/assets/github-media/vid_quadruped_logistics_render_en_1080p.mp4">重载园区四足物流 1:1 保密渲染（34.0 秒）</a> ·
+  <a href="https://www.lllrobots.com/assets/github-media/vid_power_grid_inspection_render_en_1080p.mp4">500 kV 电网变电站 1:1 保密渲染（34.0 秒）</a><br>
+  <sub>覆盖宇树 As2-W / B2 / B2-Ex 巡检与重载物流、二开型号边界（<code>As2 X/EDU</code> vs. <code>AIR/PRO</code>）及 <a href="https://github.com/guma-robots/guma-robots-studio"><code>GUMA Robots Studio</code></a> <code>L0–L6</code> 三维语义地图与 5 类虚拟安全围栏。</sub>
 </p>
 
 </div>
@@ -76,11 +78,11 @@ python3 -IB -m unittest discover -s tests -v
 
 所有模板均内置纯 Python 严格解析与校验（无需 PyYAML），直接支持 `validate-mission`、`export-nav2` 与 `serve --mission`：
 
-| 工业场景 | 任务模板路径 | 推荐平台 | 场站等级 | 核心工程覆盖 | 工程方案文档 |
+| 工业场景 | 任务模板路径 | 推荐平台 | 场站等级 | 核心工程覆盖 | 1080P 演示与方案文档 |
 | --- | --- | --- | --- | --- | --- |
-| **油气田防爆巡检** | [`examples/oilfield_b2_ex_mission.json`](examples/oilfield_b2_ex_mission.json) | `B2-Ex` | `oilfield_zone1_explosive` | 火炬区禁行围栏、分离器限速区、红外测温 + 四合一气体、防爆机型资格门控 | [油气巡检方案](https://www.lllrobots.com/solutions/oil-gas-inspection.html) |
-| **重载厂区四足物流** | [`missions/quadruped_logistics_campus.yaml`](missions/quadruped_logistics_campus.yaml) | `B2`（`32 kg`） | `general_industrial` | 叉车主通道/行车禁行围栏、雨雪坡道限速、门禁/电梯厅联动、`0.20 m` 门槛爬越 | [机器狗物流方案](https://www.lllrobots.com/solutions/quadruped-logistics.html) |
-| **500 kV 电网变电站** | [`missions/power_grid_substation_500kv.yaml`](missions/power_grid_substation_500kv.yaml) | `B2`（`14.5 kg`） | `substation_hv` | 500 kV 主变/GIS 母线禁行围栏、套管红外测温、SF6 断路器表计、电缆隧道局放与气体检查 | [电网巡检方案](https://www.lllrobots.com/solutions/power-grid-inspection.html) |
+| **油气田防爆巡检** | [`examples/oilfield_b2_ex_mission.json`](examples/oilfield_b2_ex_mission.json) | `B2-Ex` | `oilfield_zone1_explosive` | 火炬区禁行围栏、分离器限速区、红外测温 + 四合一气体、防爆机型资格门控 | [1080P 实拍](https://www.lllrobots.com/assets/github-media/vid_quadruped_industrial_inspection_en_1080p.mp4) · [油气巡检方案](https://www.lllrobots.com/solutions/oil-gas-inspection.html) |
+| **重载厂区四足物流** | [`missions/quadruped_logistics_campus.yaml`](missions/quadruped_logistics_campus.yaml) | `B2`（`32 kg`） | `general_industrial` | 叉车主通道/行车禁行围栏、雨雪坡道限速、门禁/电梯厅联动、`0.20 m` 门槛爬越 | [1080P 保密渲染](https://www.lllrobots.com/assets/github-media/vid_quadruped_logistics_render_en_1080p.mp4) · [机器狗物流方案](https://www.lllrobots.com/solutions/quadruped-logistics.html) |
+| **500 kV 电网变电站** | [`missions/power_grid_substation_500kv.yaml`](missions/power_grid_substation_500kv.yaml) | `B2`（`14.5 kg`） | `substation_hv` | 500 kV 主变/GIS 母线禁行围栏、套管红外测温、SF6 断路器表计、电缆隧道局放与气体检查 | [1080P 保密渲染](https://www.lllrobots.com/assets/github-media/vid_power_grid_inspection_render_en_1080p.mp4) · [电网巡检方案](https://www.lllrobots.com/solutions/power-grid-inspection.html) |
 
 ```bash
 # 直接校验可运行 YAML 工程任务模板（零第三方依赖）

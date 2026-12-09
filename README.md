@@ -37,9 +37,11 @@
 </table>
 
 <p>
-  <strong>Industrial Patrol Overview (1080p, 34.5 s):</strong>
-  <a href="https://www.lllrobots.com/assets/github-media/vid_quadruped_industrial_inspection_en_1080p.mp4">Watch Real-Hardware Film (MP4)</a>
-  &mdash; Unitree As2-W / B2 / B2-Ex oilfield &amp; substation patrol, SDK boundary checklist (<code>As2 X/EDU</code> vs. <code>AIR/PRO</code>), and <a href="https://github.com/guma-robots/guma-robots-studio"><code>GUMA Robots Studio</code></a> <code>L0–L6</code> 3D semantic map with 5 virtual safety fences.
+  <strong>1080p Three-Vertical Engineering Films (0-CJK, MP4):</strong><br>
+  <a href="https://www.lllrobots.com/assets/github-media/vid_quadruped_industrial_inspection_en_1080p.mp4">Oil &amp; Gas Field Patrol (34.5 s)</a> ·
+  <a href="https://www.lllrobots.com/assets/github-media/vid_quadruped_logistics_render_en_1080p.mp4">Quadruped Campus Logistics &mdash; 1:1 NDA Render (34.0 s)</a> ·
+  <a href="https://www.lllrobots.com/assets/github-media/vid_power_grid_inspection_render_en_1080p.mp4">500 kV Power Grid Substation &mdash; 1:1 NDA Render (34.0 s)</a><br>
+  <sub>Unitree As2-W / B2 / B2-Ex patrol &amp; heavy logistics with <a href="https://github.com/guma-robots/guma-robots-studio"><code>GUMA Robots Studio</code></a> <code>L0–L6</code> 3D semantic map, 5 virtual safety fences, and SDK boundary checklist (<code>As2 X/EDU</code> vs. <code>AIR/PRO</code>).</sub>
 </p>
 
 </div>
@@ -77,11 +79,11 @@ curl -s -X POST http://127.0.0.1:8890/api/v1/cmd/estop
 
 All mission templates run locally with zero external dependencies (`validate-mission`, `export-nav2`, and `serve --mission`):
 
-| Vertical | Mission File | Platform | Hazard Class | Key Engineering Coverage | Reference Architecture |
+| Vertical | Mission File | Platform | Hazard Class | Key Engineering Coverage | 1080p Film &amp; Architecture |
 | --- | --- | --- | --- | --- | --- |
-| **Oil &amp; Gas Patrol** | [`examples/oilfield_b2_ex_mission.json`](examples/oilfield_b2_ex_mission.json) | `B2-Ex` | `oilfield_zone1_explosive` | Flare-pit exclusion, pressurized manifold caution, thermal + H2S/CH4/CO/O2 sniff, Ex eligibility gate | [Oil &amp; Gas Guide](https://www.lllrobots.com/en/solutions/oil-gas-inspection.html) |
-| **Heavy Campus Logistics** | [`missions/quadruped_logistics_campus.yaml`](missions/quadruped_logistics_campus.yaml) | `B2` (`32 kg`) | `general_industrial` | Forklift aisle &amp; gantry exclusions, wet outdoor ramp, access-gate / elevator lobby interlock, `0.20 m` thresholds | [Quadruped Logistics Guide](https://www.lllrobots.com/en/solutions/quadruped-logistics.html) |
-| **500 kV Power Grid** | [`missions/power_grid_substation_500kv.yaml`](missions/power_grid_substation_500kv.yaml) | `B2` (`14.5 kg`) | `substation_hv` | Live 500 kV transformer &amp; GIS busbar exclusions, bushing IR, SF6 breaker dial OCR, cable-tunnel PD &amp; gas check | [Power Grid Guide](https://www.lllrobots.com/en/solutions/power-grid-inspection.html) |
+| **Oil &amp; Gas Patrol** | [`examples/oilfield_b2_ex_mission.json`](examples/oilfield_b2_ex_mission.json) | `B2-Ex` | `oilfield_zone1_explosive` | Flare-pit exclusion, pressurized manifold caution, thermal + H2S/CH4/CO/O2 sniff, Ex eligibility gate | [1080p MP4](https://www.lllrobots.com/assets/github-media/vid_quadruped_industrial_inspection_en_1080p.mp4) · [Architecture](https://www.lllrobots.com/en/solutions/oil-gas-inspection.html) |
+| **Heavy Campus Logistics** | [`missions/quadruped_logistics_campus.yaml`](missions/quadruped_logistics_campus.yaml) | `B2` (`32 kg`) | `general_industrial` | Forklift aisle &amp; gantry exclusions, wet outdoor ramp, access-gate / elevator lobby interlock, `0.20 m` thresholds | [1080p NDA Render](https://www.lllrobots.com/assets/github-media/vid_quadruped_logistics_render_en_1080p.mp4) · [Architecture](https://www.lllrobots.com/en/solutions/quadruped-logistics.html) |
+| **500 kV Power Grid** | [`missions/power_grid_substation_500kv.yaml`](missions/power_grid_substation_500kv.yaml) | `B2` (`14.5 kg`) | `substation_hv` | Live 500 kV transformer &amp; GIS busbar exclusions, bushing IR, SF6 breaker dial OCR, cable-tunnel PD &amp; gas check | [1080p NDA Render](https://www.lllrobots.com/assets/github-media/vid_power_grid_inspection_render_en_1080p.mp4) · [Architecture](https://www.lllrobots.com/en/solutions/power-grid-inspection.html) |
 
 ```bash
 # Validate runnable YAML mission templates (zero PyYAML dependency)
