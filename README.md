@@ -21,16 +21,16 @@
   <tr>
     <td align="center" width="50%">
       <a href="https://www.lllrobots.com/studio-demo/">
-        <img src="https://cdn.lllrobots.com/assets/gifs/studio_ops/op_rs_01_explorer_l0_l6.webp" width="100%" alt="L0-L6 3D Semantic Inspection Map Explorer">
+        <img src="https://cdn.lllrobots.com/assets/gifs/studio_ops/op_rs_01_9layer_semantic_map.webp" width="100%" alt="9-Layer Semantic Inspection Map and Safety Geofences">
       </a><br>
-      <strong>L0–L6 3D Semantic Inspection Map</strong><br>
-      <sub>CAD-registered patrol corridors &amp; multi-zone inspection anchors (open <a href="https://www.lllrobots.com/studio-demo/">3D Studio Sandbox</a>)</sub>
+      <strong>9-Layer Semantic Map &amp; Safety Geofences</strong><br>
+      <sub>CAD-registered patrol corridors &amp; virtual hazard geofences (open <a href="https://www.lllrobots.com/studio-demo/">3D Studio Sandbox</a>)</sub>
     </td>
     <td align="center" width="50%">
       <a href="https://www.lllrobots.com/en/deck/inspection.html">
-        <img src="https://cdn.lllrobots.com/assets/gifs/studio_ops/op_rs_03_safety_geofences_5.webp" width="100%" alt="5-Type 3D Safety Geofences and Ex-Proof Keepout">
+        <img src="https://cdn.lllrobots.com/assets/gifs/studio_ops/op_rs_03_task_timeline_dispatch.webp" width="100%" alt="Drag-Drop Inspection Waypoints and Fleet Task Orchestration">
       </a><br>
-      <strong>5-Type 3D Safety Geofences &amp; Keep-Out Zones</strong><br>
+      <strong>Waypoint Patrol &amp; Nav2 Keep-Out Orchestration</strong><br>
       <sub>Flare exclusions, caution speed gates &amp; dock-to-dock RTH (view <a href="https://www.lllrobots.com/en/deck/inspection.html">Inspection Architecture Deck</a>)</sub>
     </td>
   </tr>

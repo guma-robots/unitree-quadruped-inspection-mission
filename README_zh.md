@@ -21,16 +21,16 @@
   <tr>
     <td align="center" width="50%">
       <a href="https://www.lllrobots.com/studio-demo/">
-        <img src="https://cdn.lllrobots.com/assets/gifs/studio_ops/op_rs_01_explorer_l0_l6.webp" width="100%" alt="L0-L6 三维语义巡检地图编辑器">
+        <img src="https://cdn.lllrobots.com/assets/gifs/studio_ops/op_rs_01_9layer_semantic_map.webp" width="100%" alt="9 层语义巡检地图与虚拟安全围栏">
       </a><br>
-      <strong>L0–L6 三维语义巡检地图</strong><br>
-      <sub>CAD 配准巡检走廊与多区巡检锚点（点击打开 <a href="https://www.lllrobots.com/studio-demo/">3D Studio 沙箱</a>）</sub>
+      <strong>9 层语义巡检地图与安全围栏</strong><br>
+      <sub>CAD 配准巡检走廊与虚拟防爆围栏（点击打开 <a href="https://www.lllrobots.com/studio-demo/">3D Studio 沙箱</a>）</sub>
     </td>
     <td align="center" width="50%">
       <a href="https://www.lllrobots.com/deck/inspection.html">
-        <img src="https://cdn.lllrobots.com/assets/gifs/studio_ops/op_rs_03_safety_geofences_5.webp" width="100%" alt="5 类三维电子安全围栏与防爆禁行区">
+        <img src="https://cdn.lllrobots.com/assets/gifs/studio_ops/op_rs_03_task_timeline_dispatch.webp" width="100%" alt="拖拽式航点巡检与多机任务流编排">
       </a><br>
-      <strong>5 类三维电子安全围栏与防爆禁行区</strong><br>
+      <strong>航点巡检流与 Nav2 禁行区编排</strong><br>
       <sub>火炬禁行、降速警戒与原路安全返航（查看 <a href="https://www.lllrobots.com/deck/inspection.html">工业巡检一页纸方案</a>）</sub>
     </td>
   </tr>
