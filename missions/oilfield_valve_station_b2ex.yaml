@@ -1,0 +1,101 @@
+# Oilfield Valve Station & Flare-Bund Ex-Proof Patrol Template
+# Platform: Unitree B2-Ex (ATEX/IECEx Zone 1 verification required on site, IP66, 25 kg payload cap)
+# Stack reference: GUMA Robots Studio (L0-L6 3D semantic map, multi-gas & thermal alarm gates,
+#                  flare exclusion zone & dock-to-dock closed-loop return)
+# Confidentiality notice: Site coordinates and manifold layouts are anonymized into a
+# 1:1 synthetic local-site frame under customer site NDA.
+#
+# Run offline preflight validation:
+#   inspection-mission validate-mission missions/oilfield_valve_station_b2ex.yaml
+# Export ROS 2 Nav2 FollowWaypoints YAML + 3D keepout zones:
+#   inspection-mission export-nav2 --mission missions/oilfield_valve_station_b2ex.yaml --out oilfield_b2ex_nav2.yaml --keepout-out oilfield_b2ex_keepout.yaml
+# Launch local digital-twin console:
+#   inspection-mission serve --mission missions/oilfield_valve_station_b2ex.yaml --port 8890
+
+mission_id: "oilfield-valve-station-b2ex-loop-01"
+robot_model: "B2-Ex"
+site_hazard_class: "oilfield_zone1_explosive"
+payload_mass_kg: 12.5
+start_battery_pct: 94.0
+
+geofences:
+  - zone_id: "flare-knockout-drum-exclusion"
+    kind: "exclusion"
+    shape: "polygon"
+    hazard: "flare_radiation_and_condensate"
+    vertices:
+      - [12.0, 10.0]
+      - [22.0, 10.0]
+      - [22.0, 20.0]
+      - [12.0, 20.0]
+    z_min_m: -0.5
+    z_max_m: 6.0
+
+  - zone_id: "h2s-manifold-rack-caution"
+    kind: "caution"
+    shape: "circle"
+    hazard: "pressurized_sour_gas_manifold"
+    center_x_m: 28.0
+    center_y_m: 6.0
+    radius_m: 4.5
+    max_speed_mps: 0.75
+
+  - zone_id: "tank-bund-drain-caution"
+    kind: "caution"
+    shape: "circle"
+    hazard: "oily_water_bund_curb"
+    center_x_m: 8.0
+    center_y_m: 24.0
+    radius_m: 3.5
+    max_speed_mps: 0.8
+
+waypoints:
+  - waypoint_id: "dock_control_shelter"
+    x_m: 0.0
+    y_m: 0.0
+    z_m: 0.0
+    task_type: "dock"
+    dwell_s: 5.0
+    max_speed_mps: 0.8
+
+  - waypoint_id: "wellhead_corridor_entry"
+    x_m: 6.0
+    y_m: 4.0
+    z_m: 0.15
+    task_type: "gas_sniff"
+    dwell_s: 12.0
+    max_speed_mps: 0.8
+    step_height_m: 0.12
+
+  - waypoint_id: "valve_manifold_rack_01_gauge"
+    x_m: 28.0
+    y_m: 6.0
+    z_m: 0.35
+    task_type: "analog_gauge"
+    dwell_s: 18.0
+    max_speed_mps: 0.7
+
+  - waypoint_id: "compressor_discharge_thermal_02"
+    x_m: 28.0
+    y_m: 22.0
+    z_m: 0.4
+    task_type: "thermal_hotspot"
+    dwell_s: 18.0
+    max_speed_mps: 0.7
+
+  - waypoint_id: "tank_bund_gas_sniff_03"
+    x_m: 8.0
+    y_m: 24.0
+    z_m: 0.2
+    task_type: "gas_sniff"
+    dwell_s: 15.0
+    max_speed_mps: 0.75
+    step_height_m: 0.14
+
+  - waypoint_id: "dock_control_shelter_return"
+    x_m: 0.0
+    y_m: 0.0
+    z_m: 0.0
+    task_type: "dock"
+    dwell_s: 5.0
+    max_speed_mps: 0.8

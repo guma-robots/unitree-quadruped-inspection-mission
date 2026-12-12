@@ -519,7 +519,7 @@ class InspectionMissionSimulator:
         with self._lock:
             return {
                 "ok": True,
-                "version": "2.0.0",
+                "version": "2.1.0",
                 "mission_id": self._mission.mission_id,
                 "robot_model": self._mission.robot_model,
                 "preset": self._preset_name,

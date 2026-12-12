@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>Unitree Quadruped Inspection Mission (<code>v2.0.0</code>)</h1>
+<h1>Unitree Quadruped Inspection Mission (<code>v2.1.0</code>)</h1>
 
 <p><strong>Real-time oilfield &amp; substation digital-twin patrol mission simulator, browser inspection console, ROS 2 Nav2 <code>FollowWaypoints</code> YAML exporter, 3D hazard geofences, and thermal/gas audit reporter for Unitree B2, B2-Ex, As2-W &amp; Go2-W quadrupeds.</strong></p>
 
@@ -20,18 +20,18 @@
 <table>
   <tr>
     <td align="center" width="50%">
-      <a href="https://www.lllrobots.com/assets/github-media/vid_as2w_oilfield_mission_1080p.mp4">
-        <img src="https://www.lllrobots.com/assets/github-media/gif_as2w_oilfield_mission.gif" width="100%" alt="Unitree As2-W Oilfield Patrol and Sour-Gas Retreat">
+      <a href="https://www.lllrobots.com/studio-demo/">
+        <img src="https://cdn.lllrobots.com/assets/gifs/studio_ops/op_rs_01_explorer_l0_l6.webp" width="100%" alt="L0-L6 3D Semantic Inspection Map Explorer">
       </a><br>
-      <strong>Unitree As2-W Oilfield Patrol &amp; Sour-Gas Retreat</strong><br>
-      <sub>Autonomous wellpad loop with hazard geofence &amp; safe RTH (click for 1080p)</sub>
+      <strong>L0–L6 3D Semantic Inspection Map</strong><br>
+      <sub>CAD-registered patrol corridors &amp; multi-zone inspection anchors (open <a href="https://www.lllrobots.com/studio-demo/">3D Studio Sandbox</a>)</sub>
     </td>
     <td align="center" width="50%">
-      <a href="https://www.lllrobots.com/assets/github-media/vid_semantic_map_studio_1080p.mp4">
-        <img src="https://www.lllrobots.com/assets/github-media/gif_semantic_map_studio.gif" width="100%" alt="3D Geofence and Multi-Zone Patrol Map">
+      <a href="https://www.lllrobots.com/en/deck/inspection.html">
+        <img src="https://cdn.lllrobots.com/assets/gifs/studio_ops/op_rs_03_safety_geofences_5.webp" width="100%" alt="5-Type 3D Safety Geofences and Ex-Proof Keepout">
       </a><br>
-      <strong>3D Geofences &amp; Multi-Zone Patrol Map</strong><br>
-      <sub>Keep-out polygons, caution zones &amp; dock-to-dock routes (click for 1080p)</sub>
+      <strong>5-Type 3D Safety Geofences &amp; Keep-Out Zones</strong><br>
+      <sub>Flare exclusions, caution speed gates &amp; dock-to-dock RTH (view <a href="https://www.lllrobots.com/en/deck/inspection.html">Inspection Architecture Deck</a>)</sub>
     </td>
   </tr>
 </table>
@@ -51,7 +51,7 @@
 Pure Python `3.10+` standard library (`dependencies = []`, zero PyYAML / Node build step):
 
 ```bash
-pip install --no-deps git+https://github.com/guma-robots/unitree-quadruped-inspection-mission.git@v2.0.0
+pip install --no-deps git+https://github.com/guma-robots/unitree-quadruped-inspection-mission.git@v2.1.0
 inspection-mission serve --preset oilfield --port 8890
 ```
 
@@ -81,21 +81,23 @@ All mission templates run locally with zero external dependencies (`validate-mis
 
 | Vertical | Mission File | Platform | Hazard Class | Key Engineering Coverage | 1080p Film &amp; Architecture |
 | --- | --- | --- | --- | --- | --- |
-| **Oil &amp; Gas Patrol** | [`examples/oilfield_b2_ex_mission.json`](examples/oilfield_b2_ex_mission.json) | `B2-Ex` | `oilfield_zone1_explosive` | Flare-pit exclusion, pressurized manifold caution, thermal + H2S/CH4/CO/O2 sniff, Ex eligibility gate | [1080p MP4](https://www.lllrobots.com/assets/github-media/vid_quadruped_industrial_inspection_en_1080p.mp4) · [Architecture](https://www.lllrobots.com/en/solutions/oil-gas-inspection.html) |
+| **Oil &amp; Gas Patrol (YAML + JSON)** | [`missions/oilfield_valve_station_b2ex.yaml`](missions/oilfield_valve_station_b2ex.yaml) · [`examples/oilfield_b2_ex_mission.json`](examples/oilfield_b2_ex_mission.json) | `B2-Ex` | `oilfield_zone1_explosive` | Flare-knockout exclusion, pressurized sour-gas manifold caution, thermal + H2S/CH4/CO/O2 sniff, Ex eligibility gate | [1080p MP4](https://www.lllrobots.com/assets/github-media/vid_quadruped_industrial_inspection_en_1080p.mp4) · [Inspection Deck](https://www.lllrobots.com/en/deck/inspection.html) |
 | **Heavy Campus Logistics** | [`missions/quadruped_logistics_campus.yaml`](missions/quadruped_logistics_campus.yaml) | `B2` (`32 kg`) | `general_industrial` | Forklift aisle &amp; gantry exclusions, wet outdoor ramp, access-gate / elevator lobby interlock, `0.20 m` thresholds | [1080p NDA Render](https://www.lllrobots.com/assets/github-media/vid_quadruped_logistics_render_en_1080p.mp4) · [Architecture](https://www.lllrobots.com/en/solutions/quadruped-logistics.html) |
 | **500 kV Power Grid** | [`missions/power_grid_substation_500kv.yaml`](missions/power_grid_substation_500kv.yaml) | `B2` (`14.5 kg`) | `substation_hv` | Live 500 kV transformer &amp; GIS busbar exclusions, bushing IR, SF6 breaker dial OCR, cable-tunnel PD &amp; gas check | [1080p NDA Render](https://www.lllrobots.com/assets/github-media/vid_power_grid_inspection_render_en_1080p.mp4) · [Architecture](https://www.lllrobots.com/en/solutions/power-grid-inspection.html) |
 
 ```bash
 # Validate runnable YAML mission templates (zero PyYAML dependency)
+inspection-mission validate-mission missions/oilfield_valve_station_b2ex.yaml
 inspection-mission validate-mission missions/quadruped_logistics_campus.yaml
 inspection-mission validate-mission missions/power_grid_substation_500kv.yaml
 
 # Export ROS 2 Nav2 FollowWaypoints + 3D keepout zones from YAML
+inspection-mission export-nav2 --mission missions/oilfield_valve_station_b2ex.yaml --out oilfield_b2ex_nav2.yaml --keepout-out oilfield_b2ex_keepout.yaml
 inspection-mission export-nav2 --mission missions/quadruped_logistics_campus.yaml --out logistics_nav2.yaml --keepout-out logistics_keepout.yaml
 inspection-mission export-nav2 --mission missions/power_grid_substation_500kv.yaml --out grid_500kv_nav2.yaml --keepout-out grid_500kv_keepout.yaml
 
-# Launch local digital-twin browser console on either YAML template
-inspection-mission serve --mission missions/power_grid_substation_500kv.yaml --port 8890
+# Launch local digital-twin browser console on any YAML template
+inspection-mission serve --mission missions/oilfield_valve_station_b2ex.yaml --port 8890
 ```
 
 > **Client Site Confidentiality (NDA) Note:** Due to energy, power-grid, and industrial manufacturing site NDA requirements, confidential customer facility layouts and active production workstations are never published. All visual materials and mission coordinates in this repository use 1:1 digital-twin render demonstrations, synthetic local-site coordinates, and non-confidential hardware verification footage.

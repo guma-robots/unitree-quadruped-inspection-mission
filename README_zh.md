@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>Unitree 四足工业巡检任务引擎（<code>v2.0.0</code>）</h1>
+<h1>Unitree 四足工业巡检任务引擎（<code>v2.1.0</code>）</h1>
 
 <p><strong>面向宇树 B2 / B2-Ex / As2-W / Go2-W 的实时油田/变电站数字孪生巡检状态机仿真器、浏览器交互控制台、ROS 2 Nav2 <code>FollowWaypoints</code> YAML 导出器、3D 电子围栏与红外/气体审计报告工具。</strong></p>
 
@@ -20,18 +20,18 @@
 <table>
   <tr>
     <td align="center" width="50%">
-      <a href="https://www.lllrobots.com/assets/github-media/vid_as2w_oilfield_mission_1080p.mp4">
-        <img src="https://www.lllrobots.com/assets/github-media/gif_as2w_oilfield_mission.gif" width="100%" alt="宇树 As2-W 油田巡检与硫化氢避险">
+      <a href="https://www.lllrobots.com/studio-demo/">
+        <img src="https://cdn.lllrobots.com/assets/gifs/studio_ops/op_rs_01_explorer_l0_l6.webp" width="100%" alt="L0-L6 三维语义巡检地图编辑器">
       </a><br>
-      <strong>宇树 As2-W 油田巡检与危化退避</strong><br>
-      <sub>井场自主巡逻、禁行围栏保护与安全返航（点击看 1080P）</sub>
+      <strong>L0–L6 三维语义巡检地图</strong><br>
+      <sub>CAD 配准巡检走廊与多区巡检锚点（点击打开 <a href="https://www.lllrobots.com/studio-demo/">3D Studio 沙箱</a>）</sub>
     </td>
     <td align="center" width="50%">
-      <a href="https://www.lllrobots.com/assets/github-media/vid_semantic_map_studio_1080p.mp4">
-        <img src="https://www.lllrobots.com/assets/github-media/gif_semantic_map_studio.gif" width="100%" alt="3D 电子围栏与多区巡检地图">
+      <a href="https://www.lllrobots.com/deck/inspection.html">
+        <img src="https://cdn.lllrobots.com/assets/gifs/studio_ops/op_rs_03_safety_geofences_5.webp" width="100%" alt="5 类三维电子安全围栏与防爆禁行区">
       </a><br>
-      <strong>3D 电子围栏与多区巡检地图</strong><br>
-      <sub>禁行多边形、限速警戒区与充电闭环（点击看 1080P）</sub>
+      <strong>5 类三维电子安全围栏与防爆禁行区</strong><br>
+      <sub>火炬禁行、降速警戒与原路安全返航（查看 <a href="https://www.lllrobots.com/deck/inspection.html">工业巡检一页纸方案</a>）</sub>
     </td>
   </tr>
 </table>
@@ -51,7 +51,7 @@
 纯 Python `3.10+` 标准库零重依赖（`dependencies = []`，无需 PyYAML 或 Node 编译）：
 
 ```bash
-pip install --no-deps git+https://github.com/guma-robots/unitree-quadruped-inspection-mission.git@v2.0.0
+pip install --no-deps git+https://github.com/guma-robots/unitree-quadruped-inspection-mission.git@v2.1.0
 inspection-mission serve --preset oilfield --port 8890
 ```
 
@@ -80,21 +80,23 @@ python3 -IB -m unittest discover -s tests -v
 
 | 工业场景 | 任务模板路径 | 推荐平台 | 场站等级 | 核心工程覆盖 | 1080P 演示与方案文档 |
 | --- | --- | --- | --- | --- | --- |
-| **油气田防爆巡检** | [`examples/oilfield_b2_ex_mission.json`](examples/oilfield_b2_ex_mission.json) | `B2-Ex` | `oilfield_zone1_explosive` | 火炬区禁行围栏、分离器限速区、红外测温 + 四合一气体、防爆机型资格门控 | [1080P 实拍](https://www.lllrobots.com/assets/github-media/vid_quadruped_industrial_inspection_en_1080p.mp4) · [油气巡检方案](https://www.lllrobots.com/solutions/oil-gas-inspection.html) |
+| **油气田防爆巡检（YAML + JSON）** | [`missions/oilfield_valve_station_b2ex.yaml`](missions/oilfield_valve_station_b2ex.yaml) · [`examples/oilfield_b2_ex_mission.json`](examples/oilfield_b2_ex_mission.json) | `B2-Ex` | `oilfield_zone1_explosive` | 火炬分液罐禁行围栏、含硫管汇限速区、红外测温 + 四合一气体、防爆机型资格门控 | [1080P 实拍](https://www.lllrobots.com/assets/github-media/vid_quadruped_industrial_inspection_en_1080p.mp4) · [巡检一页纸方案](https://www.lllrobots.com/deck/inspection.html) |
 | **重载厂区四足物流** | [`missions/quadruped_logistics_campus.yaml`](missions/quadruped_logistics_campus.yaml) | `B2`（`32 kg`） | `general_industrial` | 叉车主通道/行车禁行围栏、雨雪坡道限速、门禁/电梯厅联动、`0.20 m` 门槛爬越 | [1080P 保密渲染](https://www.lllrobots.com/assets/github-media/vid_quadruped_logistics_render_en_1080p.mp4) · [机器狗物流方案](https://www.lllrobots.com/solutions/quadruped-logistics.html) |
 | **500 kV 电网变电站** | [`missions/power_grid_substation_500kv.yaml`](missions/power_grid_substation_500kv.yaml) | `B2`（`14.5 kg`） | `substation_hv` | 500 kV 主变/GIS 母线禁行围栏、套管红外测温、SF6 断路器表计、电缆隧道局放与气体检查 | [1080P 保密渲染](https://www.lllrobots.com/assets/github-media/vid_power_grid_inspection_render_en_1080p.mp4) · [电网巡检方案](https://www.lllrobots.com/solutions/power-grid-inspection.html) |
 
 ```bash
 # 直接校验可运行 YAML 工程任务模板（零第三方依赖）
+inspection-mission validate-mission missions/oilfield_valve_station_b2ex.yaml
 inspection-mission validate-mission missions/quadruped_logistics_campus.yaml
 inspection-mission validate-mission missions/power_grid_substation_500kv.yaml
 
 # 导出 ROS 2 Nav2 FollowWaypoints 与 3D 电子围栏
+inspection-mission export-nav2 --mission missions/oilfield_valve_station_b2ex.yaml --out oilfield_b2ex_nav2.yaml --keepout-out oilfield_b2ex_keepout.yaml
 inspection-mission export-nav2 --mission missions/quadruped_logistics_campus.yaml --out logistics_nav2.yaml --keepout-out logistics_keepout.yaml
 inspection-mission export-nav2 --mission missions/power_grid_substation_500kv.yaml --out grid_500kv_nav2.yaml --keepout-out grid_500kv_keepout.yaml
 
 # 启动本地数字孪生浏览器控制台
-inspection-mission serve --mission missions/power_grid_substation_500kv.yaml --port 8890
+inspection-mission serve --mission missions/oilfield_valve_station_b2ex.yaml --port 8890
 ```
 
 > **客户现场保密（NDA）说明**：因能源、电网及制造客户场站涉密协议要求，本仓库不公开真实涉密客户场站坐标与在运生产工位；仓库内视觉演示与任务模板均基于 1:1 数字孪生渲染演示、脱敏合成坐标系及非涉密实机测试画面构建。

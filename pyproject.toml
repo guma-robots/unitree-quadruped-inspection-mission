@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "unitree-quadruped-inspection-mission"
-version = "2.0.0"
+version = "2.1.0"
 description = "Autonomous patrol mission state-machine simulator, browser oilfield/substation digital-twin console, ROS 2 Nav2 FollowWaypoints YAML exporter, 3D geofence guard, and thermal/gas audit reporter for Unitree B2, B2-Ex, As2-W, and Go2-W quadrupeds."
 readme = "README.md"
 license = "Apache-2.0"

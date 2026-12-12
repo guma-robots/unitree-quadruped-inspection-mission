@@ -112,7 +112,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             actual_host, actual_port = server.server_address[:2]
             h = server.simulator.get_health()
             print(
-                f"[inspection-mission v2.0.0] preset={h['preset']} robot={h['robot_model']} "
+                f"[inspection-mission v2.1.0] preset={h['preset']} robot={h['robot_model']} "
                 f"mission={h['mission_id']} auth_required={bool(server.auth_token)} "
                 f"listening on http://{actual_host}:{actual_port}",
                 flush=True,

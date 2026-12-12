@@ -16,7 +16,7 @@ from .server import InspectionHTTPServer, create_inspection_server
 from .simulator import BUILTIN_PRESET_DICTS, InspectionMissionSimulator, load_preset_mission
 from .yaml_io import StrictYAMLError, load_mission_file, strict_yaml_loads
 
-__version__ = "2.0.0"
+__version__ = "2.1.0"
 
 __all__ = [
     "__version__",
