@@ -1,6 +1,6 @@
 # Oilfield Valve Station & Flare-Bund Ex-Proof Patrol Template
 # Platform: Unitree B2-Ex (ATEX/IECEx Zone 1 verification required on site, IP66, 25 kg payload cap)
-# Stack reference: GUMA Robots Studio (L0-L6 3D semantic map, multi-gas & thermal alarm gates,
+# Stack reference: Robots Studio (L0-L6 3D semantic map, multi-gas & thermal alarm gates,
 #                  flare exclusion zone & dock-to-dock closed-loop return)
 # Confidentiality notice: Site coordinates and manifold layouts are anonymized into a
 # 1:1 synthetic local-site frame under customer site NDA.

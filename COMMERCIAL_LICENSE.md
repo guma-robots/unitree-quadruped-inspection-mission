@@ -6,7 +6,7 @@ All source code, mission planning logic, polygon/circle geofence evaluators, the
 
 Separately from this Apache-2.0 toolkit, **GUMA Robots** (Shanghai) offers proprietary commercial fleet orchestration software, live Shanghai Experience Center demonstrations, and turnkey Unitree complete-robot delivery under approved written terms:
 
-- **GUMA Robots Studio** (`Pro` / `Enterprise`): Commercial multi-robot fleet orchestration, multi-session semantic mapping, captured CAD/PDF alignment (`3.4 mm` residual in recorded console demo), and 6 electronic geofence tools shown in recorded demos.
+- **Robots Studio** (`Pro` / `Enterprise`): Commercial multi-robot fleet orchestration, multi-session semantic mapping, captured CAD/PDF alignment (`3.4 mm` residual in recorded console demo), and 6 electronic geofence tools shown in recorded demos.
 - **Industrial Inspection Deployments**: Turnkey complete-robot delivery and deployment scoping for **Unitree B2**, **B2-Ex**, **As2**, and **Go2** platforms in oilfield, substation, tunnel, and emergency response environments.
 - **Unitree Complete-Robot Orders**: Written Quote in 1 Business Day (EXW / FOB / DDP) for complete **Unitree B2**, **As2 EDU**, **Go2 EDU**, **G1 EDU**, **H2**, and **R1** platforms. Complimentary Pro single-robot entitlements apply strictly under approved written order terms for qualified complete-robot orders.
 

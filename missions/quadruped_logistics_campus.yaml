@@ -1,6 +1,6 @@
 # Heavy-Payload Cross-Building Quadruped Campus Logistics Mission Template
 # Platform: Unitree B2 (IP67, 40 kg continuous payload envelope, 0.25 m step climb)
-# Stack reference: GUMA Robots Studio (L0-L6 3D semantic map, 3.4 mm CAD alignment,
+# Stack reference: Robots Studio (L0-L6 3D semantic map, 3.4 mm CAD alignment,
 #                  access-gate & elevator interlock waypoints, autonomous dock return)
 # Confidentiality notice: Client manufacturing campus coordinates and floorplans are
 # anonymized into a 1:1 synthetic local-site frame under customer site NDA.

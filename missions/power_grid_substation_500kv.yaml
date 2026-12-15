@@ -1,7 +1,7 @@
 # 500 kV High-Voltage Power Grid Substation & Cable-Tunnel Inspection Mission Template
 # Platform: Unitree B2 (IP67 all-weather switchyard patrol; 14.5 kg dual-spectrum IR +
 #           visible zoom PTZ + ultrasonic/TEV acoustic partial-discharge sensor pod)
-# Stack reference: GUMA Robots Studio (L0-L6 3D semantic map, 3.4 mm CAD alignment,
+# Stack reference: Robots Studio (L0-L6 3D semantic map, 3.4 mm CAD alignment,
 #                  5-class virtual safety fences, scheduled thermal/gauge/PD alarms)
 # Confidentiality notice: Utility substation coordinates and bay layouts are anonymized
 # into a 1:1 synthetic local-site frame under power-grid client site NDA.

@@ -41,7 +41,7 @@
   <a href="https://www.lllrobots.com/assets/github-media/vid_quadruped_industrial_inspection_en_1080p.mp4">Oil &amp; Gas Field Patrol (34.5 s)</a> ·
   <a href="https://www.lllrobots.com/assets/github-media/vid_quadruped_logistics_render_en_1080p.mp4">Quadruped Campus Logistics &mdash; 1:1 NDA Render (34.0 s)</a> ·
   <a href="https://www.lllrobots.com/assets/github-media/vid_power_grid_inspection_render_en_1080p.mp4">500 kV Power Grid Substation &mdash; 1:1 NDA Render (34.0 s)</a><br>
-  <sub>Unitree As2-W / B2 / B2-Ex patrol &amp; heavy logistics with <a href="https://github.com/guma-robots/guma-robots-studio"><code>GUMA Robots Studio</code></a> <code>L0–L6</code> 3D semantic map, 5 virtual safety fences, and SDK boundary checklist (<code>As2 X/EDU</code> vs. <code>AIR/PRO</code>).</sub>
+  <sub>Unitree As2-W / B2 / B2-Ex patrol &amp; heavy logistics with <a href="https://github.com/guma-robots/guma-robots-studio"><code>Robots Studio</code></a> <code>L0–L6</code> 3D semantic map, 5 virtual safety fences, and SDK boundary checklist (<code>As2 X/EDU</code> vs. <code>AIR/PRO</code>).</sub>
 </p>
 
 </div>

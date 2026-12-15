@@ -41,7 +41,7 @@
   <a href="https://www.lllrobots.com/assets/github-media/vid_quadruped_industrial_inspection_en_1080p.mp4">油气田防爆巡检实拍（34.5 秒）</a> ·
   <a href="https://www.lllrobots.com/assets/github-media/vid_quadruped_logistics_render_en_1080p.mp4">重载园区四足物流 1:1 保密渲染（34.0 秒）</a> ·
   <a href="https://www.lllrobots.com/assets/github-media/vid_power_grid_inspection_render_en_1080p.mp4">500 kV 电网变电站 1:1 保密渲染（34.0 秒）</a><br>
-  <sub>覆盖宇树 As2-W / B2 / B2-Ex 巡检与重载物流、二开型号边界（<code>As2 X/EDU</code> vs. <code>AIR/PRO</code>）及 <a href="https://github.com/guma-robots/guma-robots-studio"><code>GUMA Robots Studio</code></a> <code>L0–L6</code> 三维语义地图与 5 类虚拟安全围栏。</sub>
+  <sub>覆盖宇树 As2-W / B2 / B2-Ex 巡检与重载物流、二开型号边界（<code>As2 X/EDU</code> vs. <code>AIR/PRO</code>）及 <a href="https://github.com/guma-robots/guma-robots-studio"><code>Robots Studio</code></a> <code>L0–L6</code> 三维语义地图与 5 类虚拟安全围栏。</sub>
 </p>
 
 </div>
