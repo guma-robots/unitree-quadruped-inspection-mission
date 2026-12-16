@@ -1,0 +1,12 @@
+name: "Bug Report"
+description: "Report a reproducible CLI bug, schema issue, or broken link."
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction Steps & Error Output
+      placeholder: "Command run, Python version, and full traceback..."
+    validations:
+      required: true

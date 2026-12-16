@@ -1,0 +1,37 @@
+name: "Hardware Quote, SDK2 Tier & 48-Pt Inspection Inquiry"
+description: "Ask about Unitree G1/R1/Go2/B2/H2 hardware procurement, EDU vs AIR/PRO SDK2 eligibility, EXW/DDP logistics, or 48-point used inspection."
+title: "[Hardware Inquiry] "
+labels: ["hardware-inquiry"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Need fast direct pricing or EXW/FOB/DDP export specs? Submit directly at [lllrobots.com/en/contact.html](https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=issue_template&utm_campaign=unitree-quadruped-inspection-mission) or review our [48-Point Used Inspection Guide](https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github&utm_medium=issue_template&utm_campaign=unitree-quadruped-inspection-mission).
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Target Robot Platform
+      options:
+        - "Unitree G1 (EDU / Base)"
+        - "Unitree R1 / R1-7a"
+        - "Unitree Go2 (EDU / Air / Pro)"
+        - "Unitree B2 / B2-W / B2-Ex"
+        - "Unitree As2 / As2-W"
+        - "Unitree H2 / H2-X"
+        - "Pre-Owned Multi-Brand Fleet (48-Pt Inspected)"
+    validations:
+      required: true
+  - type: input
+    id: region_qty
+    attributes:
+      label: Quantity & Target Incoterms / Country
+      placeholder: "e.g., 5x G1 EDU, DDP to Seoul / EXW Shenzhen"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Technical Requirements & Timeline
+      placeholder: "SDK2 / ROS 2 / Isaac Lab use case, certification needs, target delivery window..."
+    validations:
+      required: true

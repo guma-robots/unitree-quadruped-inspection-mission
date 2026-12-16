@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Unitree Fleet Quote & EXW/FOB/DDP Export Inquiry"
+    url: "https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=issue_chooser&utm_campaign=unitree-quadruped-inspection-mission"
+    about: "Request EDU/Air/Pro hardware availability, bulk pricing, or EXW/FOB/DDP export compliance."
+  - name: "48-Point Used Robot Inspection & Valuation (JiFuBao)"
+    url: "https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github&utm_medium=issue_chooser&utm_campaign=unitree-quadruped-inspection-mission"
+    about: "Review NJ-01..NJ-48 pre-owned robot verification protocol and multi-brand market valuation."
+  - name: "Engineering Q&A (GitHub Discussions)"
+    url: "https://github.com/guma-robots/unitree-quadruped-inspection-mission/discussions"
+    about: "Ask ROS 2, CycloneDDS, SDK2, Isaac Lab, or MuJoCo integration questions."

@@ -46,6 +46,9 @@
 
 </div>
 
+> **⚡ 1-Line 30-Second Quickstart (`0` Deps)**: `pip install --no-deps git+https://github.com/guma-robots/unitree-quadruped-inspection-mission.git@v2.1.0 && inspection-mission serve --preset oilfield --port 8890`  
+> **⭐ Star this repo** to track 2026 Unitree B2-Ex / As2-W Nav2 updates · **💬 [Industrial Patrol Q&A](https://github.com/guma-robots/unitree-quadruped-inspection-mission/discussions)** · **📦 [B2 / B2-Ex / As2-W Fleet Quote](https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=readme&utm_campaign=unitree-quadruped-inspection-mission)** · **🔍 [48-Pt Used Inspection](https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github&utm_medium=readme&utm_campaign=unitree-quadruped-inspection-mission)**
+
 ## ⚡ 3-Second Quickstart (Digital-Twin Inspection Console + Nav2 Export)
 
 Pure Python `3.10+` standard library (`dependencies = []`, zero PyYAML / Node build step):
@@ -126,3 +129,12 @@ pytest -q
 ## License &amp; Maintainer
 
 Licensed under the **Apache License 2.0** ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)). Maintained by [GUMA Robots](https://www.lllrobots.com/en/opensource-hub.html) (`上海鼓马机器人有限公司`).
+
+---
+
+## Companion Open-Source Ecosystem & Online Workbenches
+
+- **Zero-Login Online Workbenches**: [Robots Studio](https://www.lllrobots.com/studio-demo/) · [Motion Studio](https://www.lllrobots.com/motion-demo/) · [DAQ Center](https://www.lllrobots.com/daq-demo/)
+- **2026 Answer Hub & Open Tools**: [`lllrobots.com/en/guides/`](https://www.lllrobots.com/en/guides/?utm_source=github&utm_medium=readme&utm_campaign=unitree-quadruped-inspection-mission) (8-Track Q&As) · [`humanoid-daq-audit`](https://github.com/guma-robots/humanoid-daq-audit) (`v1.0.0` Episode QA) · [`unitree-used-inspection-cli`](https://github.com/guma-robots/unitree-used-inspection-cli) (`v1.0.0` 48-Pt Used Inspection) · [`awesome-unitree-robotics`](https://github.com/guma-robots/awesome-unitree-robotics) (`v1.1.0` Index)
+- **Hugging Face Benchmark Datasets**: [`zbr/unitree-sim2real-preflight-bench`](https://huggingface.co/datasets/zbr/unitree-sim2real-preflight-bench) · [`zbr/unitree-2026-tco-roi-benchmark`](https://huggingface.co/datasets/zbr/unitree-2026-tco-roi-benchmark) · [`zbr/humanoid-stage-choreography-bench`](https://huggingface.co/datasets/zbr/humanoid-stage-choreography-bench) · [`zbr/used-embodied-robot-valuation-48pt-bench`](https://huggingface.co/datasets/zbr/used-embodied-robot-valuation-48pt-bench)
+- **Hardware & Fleet Sourcing**: [GUMA Robots Quote (`EXW/FOB/DDP`)](https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=readme&utm_campaign=unitree-quadruped-inspection-mission) · [GoomRobot](https://goomrobot.com/?utm_source=github&utm_medium=readme&utm_campaign=unitree-quadruped-inspection-mission) · [JiFuBao (`48-Pt Inspection`)](https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github&utm_medium=readme&utm_campaign=unitree-quadruped-inspection-mission)
