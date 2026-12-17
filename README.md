@@ -1,3 +1,8 @@
+<!-- JIFUBAO_TOP_DESK:START -->
+> **Need 48-point inspected used Unitree G1 / Go2 / B2 or a live Shanghai test video?** Check [**JiFuBao (`robotandpet.com` · 400-110-1606)**](https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github&utm_medium=readme_top8&utm_campaign=unitree-quadruped-inspection-mission) · WhatsApp [`+86 199 0379 9558`](https://wa.me/8619903799558?text=Hi%20I%20found%20unitree-quadruped-inspection-mission%20on%20GitHub%20and%20need%20a%2048-point%20Unitree%20inspection%20video%20or%20quote) · [`hello@info.robotandpet.com`](mailto:hello@info.robotandpet.com?subject=Unitree+Used+48pt+Quote+-+unitree-quadruped-inspection-mission)
+> **New Unitree R1 / G1 / Go2 EXW-DDP Quote (`400-160-6010`)**: [**GUMA Robots (`lllrobots.com`)**](https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=readme_top8&utm_campaign=unitree-quadruped-inspection-mission) · [**48-Pt Used Catalog**](https://robotandpet.com/en/?utm_source=github&utm_medium=readme_top8&utm_campaign=unitree-quadruped-inspection-mission) · [`hi@lllrobots.com`](mailto:hi@lllrobots.com?subject=Unitree+New+Fleet+Quote+-+unitree-quadruped-inspection-mission)
+<!-- JIFUBAO_TOP_DESK:END -->
+
 <div align="center">
 
 <h1>Unitree Quadruped Inspection Mission (<code>v2.1.0</code>)</h1>
