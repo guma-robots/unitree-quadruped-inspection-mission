@@ -181,3 +181,18 @@ Licensed under the **Apache License 2.0** ([`LICENSE`](LICENSE), [`NOTICE`](NOTI
 - **Hugging Face Sim2Real Preflight Bench**: https://huggingface.co/datasets/zbr/unitree-sim2real-preflight-bench
 - **Hardware Quote / Lab Support**: https://www.lllrobots.com/en/contact.html?utm_source=github&utm_medium=readme_crosslink&utm_campaign=unitree-quadruped-inspection-mission
 <!-- GUMA-DOCS-CROSSLINK:END -->
+
+<!-- R57_BENCHMARK_DELIVERY:START -->
+## 2026 Field Benchmark & Engineering Delivery Matrix
+
+Scope for this repository: **Unitree B2 / B2-W / Go2-W substation & security patrol missions (IP67; Ex zones require B2-Ex)**.
+
+| Deployment Track | Verified Hardware & Field Metric | Direct Engineering / Quote Route |
+|---|---|---|
+| **Showroom Autonomous Nav & Tour Guide** | Unitree G1 / Go2 · `0.08 m` waypoint stop accuracy, Orin YOLOE `10 Hz` (`530 MB`), L0–L6 3D semantic map | [**Robots Studio (`lllrobots.com`)**](https://www.lllrobots.com/studio.html?utm_source=github&utm_medium=benchmark_table_r57&utm_campaign=unitree-quadruped-inspection-mission) |
+| **Humanoid Box Carrying & Sorting** | Unitree G1 / R1 whole-body motion (`H1-2/H2/H2-X` research & static display only; no stage dance) | [**Field Cases (`lllrobots.com`)**](https://www.lllrobots.com/cases.html?utm_source=github&utm_medium=benchmark_table_r57&utm_campaign=unitree-quadruped-inspection-mission) |
+| **University Lab & DAQ Center** | Multi-view RGB-D + joint timestamp alignment, HDF5/LeRobot audit & SDK2 preflight | [**DAQ Center (`lllrobots.com`)**](https://www.lllrobots.com/daq.html?utm_source=github&utm_medium=benchmark_table_r57&utm_campaign=unitree-quadruped-inspection-mission) |
+| **Substation & Security Patrol** | Unitree B2 / B2-W / Go2-W (`IP67` weatherproof; hazardous Ex Zone 1/2 requires certified `B2-Ex`) | [**Substation Patrol (`lllrobots.com`)**](https://www.lllrobots.com/solutions/power-grid-substation-inspection.html?utm_source=github&utm_medium=benchmark_table_r57&utm_campaign=unitree-quadruped-inspection-mission) |
+| **Overseas New / Rental & Shanghai Tech Tour** | Global EXW–DDP custom quote & live Shanghai showroom hardware demos (`400-160-6010`) | [**Global Mirror (`goomrobot.com`)**](https://goomrobot.com/en/wholesale-quote.html?utm_source=github&utm_medium=benchmark_table_r57&utm_campaign=unitree-quadruped-inspection-mission) · [**Shanghai Showroom**](https://goomrobot.com/en/shanghai-showroom.html?utm_source=github&utm_medium=benchmark_table_r57&utm_campaign=unitree-quadruped-inspection-mission) |
+| **48-Pt Inspected Used Unitree Export** | JiFuBao bench-test video, battery cycle logs & actuator checks (`400-110-1606`, custom quote) | [**48-Pt Inspection (`robotandpet.com`)**](https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github&utm_medium=benchmark_table_r57&utm_campaign=unitree-quadruped-inspection-mission) · [**Unitree Stock**](https://robotandpet.com/guides/brand-unitree.html?utm_source=github&utm_medium=benchmark_table_r57&utm_campaign=unitree-quadruped-inspection-mission) |
+<!-- R57_BENCHMARK_DELIVERY:END -->
