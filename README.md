@@ -16,6 +16,18 @@
 </div>
 <!-- R46_2026_VISUAL_HERO:END -->
 
+<!-- R51_ENTERPRISE_DEV_DELIVERY:START -->
+> ### Enterprise Delivery: Quadruped Substation, Perimeter & Security Patrol
+> Custom ROS 2 `Nav2` patrol mission deployment, thermal/visible inspection triggers, and 3D geofencing for `B2`, `B2-W`, `Go2`, and `Go2-W`. Standard `IP67` units are non-ATEX/non-Ex; explosive Zone 1/2 areas require certified `B2-Ex` (`custom_quote_only`).
+> - **Engineering & Showroom Links**: [Industrial & Security Patrol (EN)](https://www.lllrobots.com/en/solutions/industrial-inspection.html?utm_source=github&utm_medium=dev_card_r51&utm_campaign=unitree-quadruped-inspection-mission) · [Substation Case Architecture (ZH)](https://www.lllrobots.com/solutions/power-grid-substation-inspection.html?utm_source=github&utm_medium=dev_card_r51&utm_campaign=unitree-quadruped-inspection-mission) · [Book Shanghai Showroom Live Demo](https://www.lllrobots.com/en/shanghai-showroom.html?utm_source=github&utm_medium=dev_card_r51&utm_campaign=unitree-quadruped-inspection-mission) · [EU CE / DDP Import Guide (JiFuBao)](https://robotandpet.com/en/guides/eu-ce-vat-ddp-robot-import.html?utm_source=github&utm_medium=dev_card_r51&utm_campaign=unitree-quadruped-inspection-mission)
+> - **Direct Engineering Contact**: Hotline `400-160-6010` · Email `hi@lllrobots.com` · WhatsApp `+86 199 0379 9558` · Pre-Owned 48-Pt Desk `hello@info.robotandpet.com` (`400-110-1606`)
+>
+> ### 企业级开发交付：机器狗变电站巡检、园区安防与自动回充系统开发
+> 承接变电站自主巡检、能源管廊与园区安防巡逻定制开发及自动回充调度。安全边界：标准 `B2 / B2-W / Go2-W` 仅具备 `IP67` 防尘防水而非防爆认证；危化 Zone 1/2 区域须选用专项认证 `B2-Ex`（按现场工况书面报价）。
+> - **开发对接与上海展厅入口**: [电网与变电站四足巡检方案 (ZH)](https://www.lllrobots.com/solutions/power-grid-substation-inspection.html?utm_source=github&utm_medium=dev_card_r51_zh&utm_campaign=unitree-quadruped-inspection-mission) · [工业巡检方案总览 (EN)](https://www.lllrobots.com/en/solutions/industrial-inspection.html?utm_source=github&utm_medium=dev_card_r51_zh&utm_campaign=unitree-quadruped-inspection-mission) · [预约上海真机展厅巡检实地演示](https://www.lllrobots.com/shanghai-showroom.html?utm_source=github&utm_medium=dev_card_r51_zh&utm_campaign=unitree-quadruped-inspection-mission) · [获取开发定制报价](https://www.lllrobots.com/contact.html?utm_source=github&utm_medium=dev_card_r51_zh&utm_campaign=unitree-quadruped-inspection-mission)
+> - **官方商务与技术支持**：上海鼓马机器人 `400-160-6010` / `hi@lllrobots.com` · WhatsApp `+86 199 0379 9558` · 机复宝二手验机 `400-110-1606`
+<!-- R51_ENTERPRISE_DEV_DELIVERY:END -->
+
 <div align="center">
 
 <h1>Unitree Quadruped Inspection Mission (<code>v2.1.0</code>)</h1>
